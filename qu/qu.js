@@ -194,13 +194,13 @@ const V=[];
 const QG='Química general I';
 const svgQ=(f,s)=>`<svg viewBox="0 0 300 150" aria-hidden="true"><text x="150" y="${s?74:88}" text-anchor="middle" font-family="Inter" font-size="${f.length>12?24:30}" font-weight="700" fill="#7e22ce">${f}</text>${s?`<text x="150" y="110" text-anchor="middle" font-family="Inter,sans-serif" font-size="14" fill="#9aa1b0">${s}</text>`:''}</svg>`;
 function topicPage(o){const p=o.pre;return `<section class="view theme-qu" data-view="${o.id}">
-<div class="eyebrow">${QG} · ${o.unit}</div><h1>${o.title}</h1><p class="lead">${o.lead}</p>
+<div class="eyebrow">${o.cn||QG} · ${o.unit}</div><h1>${o.title}</h1><p class="lead">${o.lead}</p>
 <div class="toc"><a href="#${p}-res" data-scroll>Resumen</a><a href="#${p}-lab" data-scroll>Visualiza</a><a href="#${p}-leyes" data-scroll>Leyes y fórmulas</a><a href="#${p}-ej" data-scroll>Ejemplo</a></div>
 <div class="block" id="${p}-res"><h2><span class="ico">≡</span>Resumen</h2><ul class="keypoints">${o.res.map(r=>`<li>${r}</li>`).join('')}</ul>${o.see?`<span class="qu-see">${o.see}</span>`:''}</div>
 <div class="block" id="${p}-lab"><h2><span class="ico">◎</span>Visualiza</h2>${o.lab}</div>
 <div class="block" id="${p}-leyes"><h2><span class="ico">§</span>Leyes y fórmulas</h2><div class="laws">${o.laws.map(l=>`<div class="law"><h3>${l[0]}</h3><div class="eq">\\[ ${l[1]} \\]</div><p>${l[2]}</p></div>`).join('')}</div></div>
 <div class="block" id="${p}-ej"><h2><span class="ico">✎</span>Ejemplo resuelto</h2><div class="example"><p><b>${o.ex[0]}</b></p><ol>${o.ex[1].map(s=>`<li>${s}</li>`).join('')}</ol>${o.ex[2]?`<p style="margin:.6em 0 0">${o.ex[2]}</p>`:''}</div></div>
-<div class="pager"><a href="#${o.prev[0]}"><small>${o.prev[0]==='quimica-general-1'?'← Volver':'← Anterior'}</small>${o.prev[1]}</a><a class="next" href="#${o.next[0]}"><small>Siguiente →</small>${o.next[1]}</a></div>
+<div class="pager"><a href="#${o.prev[0]}"><small>${o.prev[0].startsWith('quimica-general')?'← Volver':'← Anterior'}</small>${o.prev[1]}</a><a class="next" href="#${o.next[0]}"><small>Siguiente →</small>${o.next[1]}</a></div>
 <p class="note">Contenido de referencia: Chang y Goldsby, <i>Química</i> (12.ª ed.), ${o.ref}. Redacción y simulaciones propias.</p></section>`;}
 const lab2=(cv,ctrl,rd,hint)=>`<div class="two"><div><div class="canvas-box"><canvas id="${cv}"></canvas></div>${ctrl?`<div class="controls">${ctrl}</div>`:''}</div><div><div class="readout" id="${rd}"></div>${hint?`<p class="hint" style="margin-top:12px">${hint}</p>`:''}</div></div>`;
 const tabs=T=>`<div class="tabs">${T.map((t,i)=>`<button data-t="${t[0]}"${i?'':' class="on"'}>${t[1]}</button>`).join('')}</div>`+T.map((t,i)=>`<div class="tabpane${i?'':' on'}" data-pane="${t[0]}">${t[2]}</div>`).join('');
@@ -241,7 +241,7 @@ V.push(String.raw`<section class="view theme-qu" data-view="quimica">
   <h1>Elige el curso</h1>
   <p class="lead">Química general en dos cursos, siguiendo a Chang. El primero construye la materia: estequiometría, gases, energía, estructura atómica, enlace y estados de agregación. El segundo estudia cómo y hacia dónde ocurren las reacciones: cinética, equilibrio, ácidos y bases, termodinámica química y electroquímica. Para un estudiante de física, aquí reaparecen la teoría cinética, la mecánica cuántica y la termodinámica, ahora aplicadas a la materia real.</p>
   <a class="course qu-c" href="#quimica-general-1"><div class="num">I</div><div><h3>Química general I <span style="font-weight:500;color:var(--muted);font-family:Inter;font-size:.85rem">· Chang</span></h3><p>Mol y fórmulas · Estequiometría · Disoluciones y titulación · Gases · Teoría cinética · Termoquímica · Átomo de hidrógeno · Tabla periódica · Enlace · RPECV y orbitales moleculares · Fases · Propiedades coligativas</p></div><span class="tag">12 temas</span></a>
-  <div class="course qu-c soon" aria-disabled="true"><div class="num">II</div><div><h3>Química general II <span style="font-weight:500;color:var(--muted);font-family:Inter;font-size:.85rem">· Chang</span></h3><p>Cinética · Equilibrio químico · Ácidos y bases · Equilibrios iónicos · Termodinámica química · Electroquímica · Química nuclear</p></div><span class="tag">próximamente</span></div>
+  <a class="course qu-c" href="#quimica-general-2"><div class="num">II</div><div><h3>Química general II <span style="font-weight:500;color:var(--muted);font-family:Inter;font-size:.85rem">· Chang</span></h3><p>Velocidad de reacción · Arrhenius y catálisis · Equilibrio y Le Châtelier · pH · Amortiguadores y titulación · Solubilidad · Energía de Gibbs · Pilas y Nernst · Química nuclear</p></div><span class="tag">9 temas</span></a>
 </section>`);
 
 /* ---- curso ---- */
@@ -557,6 +557,264 @@ String.raw`\(\Delta T_f=1{,}86\times4{,}19=7{,}79\ ^\circ\)C \(\Rightarrow T_f=-
 String.raw`\(\Delta T_b=0{,}52\times4{,}19=2{,}18\ ^\circ\)C \(\Rightarrow T_b=102{,}18\ ^\circ\)C.`],
 'El mismo anticongelante protege el radiador en invierno y evita que hierva en verano.']}));
 
+
+/* ================= QUÍMICA GENERAL II ================= */
+const QG2='Química general II';
+const UN2=[
+ ['Unidad I · Cinética química','cap. 13',[
+  ['q2-velocidad','Velocidad de reacción y leyes integradas','Velocidad, ley de velocidad, orden de reacción, leyes integradas de orden 0, 1 y 2 y vida media.','v = k[A]ⁿ','leyes integradas'],
+  ['q2-arrhenius','Energía de activación, mecanismos y catálisis','Teoría de colisiones, estado de transición, ecuación de Arrhenius, mecanismos de reacción y catalizadores.','k = A e^(−Ea/RT)','Arrhenius']]],
+ ['Unidad II · Equilibrio químico','cap. 14',[
+  ['q2-equilibrio','Equilibrio químico y principio de Le Châtelier','Constantes Kc y Kp, cociente de reacción, tablas de equilibrio y respuesta a perturbaciones.','K = [B]²/[A]','Le Châtelier']]],
+ ['Unidad III · Ácidos y bases','cap. 15',[
+  ['q2-acidos-bases','Ácidos, bases y pH','Brønsted, autoionización del agua, pH, fuerza ácida, Ka y Kb, ácidos polipróticos y diagramas de especiación.','pH = −log[H⁺]','Ka · Kb = Kw']]],
+ ['Unidad IV · Equilibrios iónicos','cap. 16',[
+  ['q2-amortiguadores','Amortiguadores y curvas de titulación','Efecto del ion común, Henderson-Hasselbalch, capacidad amortiguadora, curvas de titulación e indicadores.','pH = pKa + log(b/a)','titulación'],
+  ['q2-solubilidad','Equilibrios de solubilidad','Producto de solubilidad, solubilidad molar, ion común, predicción de precipitados y precipitación selectiva.','Ksp','precipitación']]],
+ ['Unidad V · Termodinámica química','cap. 17',[
+  ['q2-termodinamica','Entropía, energía de Gibbs y equilibrio','Segunda ley, entropía absoluta, ΔG = ΔH − TΔS, espontaneidad y relación ΔG° = −RT ln K.','ΔG° = −RT ln K','Gibbs']]],
+ ['Unidad VI · Electroquímica','cap. 18',[
+  ['q2-electroquimica','Pilas, ecuación de Nernst y electrólisis','Celdas galvánicas, potenciales estándar, ΔG° = −nFE°, ecuación de Nernst, baterías, corrosión y leyes de Faraday.','E = E° − (RT/nF)ln Q','Nernst']]],
+ ['Unidad VII · Química nuclear','cap. 19',[
+  ['q2-nuclear','Química nuclear','Estabilidad nuclear, tipos de desintegración, cinética de primer orden, datación, fisión, fusión y aplicaciones.','t½ = ln2/λ','radiactividad']]]
+];
+const ORDER2=[];UN2.forEach(u=>u[2].forEach(t=>ORDER2.push([t[0],t[1]])));
+const nav2=id=>{const i=ORDER2.findIndex(t=>t[0]===id);return {prev:i?ORDER2[i-1]:['quimica-general-2',QG2],next:i<ORDER2.length-1?ORDER2[i+1]:['quimica-general-2-ejercicios','Ejercicios resueltos']};};
+const UNIT2=id=>UN2.find(u=>u[2].some(t=>t[0]===id))[0];
+const T2=id=>({id,unit:UNIT2(id),cn:QG2,...nav2(id)});
+
+V.push(`<section class="view theme-qu" data-view="quimica-general-2">
+  <div class="eyebrow">Química · Chang y Goldsby, <i>Química</i> (12.ª ed.), caps. 13–19</div>
+  <h1>Química general II</h1>
+  <p class="lead">Ya sabemos de qué está hecha la materia; ahora, cómo cambia. ¿Con qué rapidez ocurre una reacción y por qué la acelera el calor? ¿Hasta dónde llega? ¿Por qué el vinagre es ácido, la sangre mantiene su pH y una pila da 1,1 V? La respuesta a casi todo es la misma: cinética y termodinámica, con la energía de Gibbs como hilo conductor.</p>
+  <a class="ex-banner" href="#quimica-general-2-ejercicios"><div class="bi">✎</div><div><b>Ejercicios resueltos</b><span>13 ejercicios de Química general II con solución paso a paso</span></div><span class="go">Practicar →</span></a>
+${UN2.map(u=>`  <h2 class="unit-h">${u[0]} <span style="font-weight:500;color:var(--muted);font-size:.85rem">· ${u[1]}</span></h2>
+  <div class="topics unit-g">${u[2].map(t=>`<a class="topic" href="#${t[0]}"><div class="thumb">${svgQ(t[3],t[4])}</div><div class="body"><h3>${t[1]}</h3><p>${t[2]}</p><span class="go">Abrir tema →</span></div></a>`).join('')}</div>`).join('\n')}
+</section>`);
+
+/* ---- I · cinética ---- */
+V.push(topicPage({...T2('q2-velocidad'),pre:'qve',ref:'cap. 13 (§13.1–13.3)',
+title:'Velocidad de reacción y leyes integradas',
+lead:String.raw`La termodinámica dice si una reacción puede ocurrir; la cinética, cuánto tarda. El diamante se convierte espontáneamente en grafito, pero tan despacio que nadie lo verá. Medir cómo cambian las concentraciones con el tiempo revela la ley de velocidad, y con ella, pistas sobre el mecanismo.`,
+res:[String.raw`<b>Velocidad de reacción.</b> Para \(aA+bB\to cC+dD\): \(v=-\frac1a\frac{d[A]}{dt}=-\frac1b\frac{d[B]}{dt}=\frac1c\frac{d[C]}{dt}\). Así definida, es la misma sin importar la especie que se mida (mol·L\(^{-1}\)·s\(^{-1}\)).`,
+String.raw`<b>Ley de velocidad.</b> Experimentalmente, \(v=k[A]^m[B]^n\). Los órdenes \(m,n\) se miden; en general no coinciden con los coeficientes estequiométricos. El orden global es \(m+n\) y fija las unidades de \(k\).`,
+String.raw`<b>Velocidades iniciales.</b> Duplicando \([A]_0\) con \([B]_0\) fijo: si \(v\) se duplica, \(m=1\); si se cuadruplica, \(m=2\); si no cambia, \(m=0\). En general \(m=\log(v_2/v_1)/\log 2\).`,
+String.raw`<b>Primer orden.</b> \(\frac{d[A]}{dt}=-k[A]\Rightarrow\ln[A]=\ln[A]_0-kt\). La vida media \(t_{1/2}=\ln2/k\) no depende de la concentración (desintegración radiactiva, muchas isomerizaciones).`,
+String.raw`<b>Segundo orden.</b> \(\frac{d[A]}{dt}=-k[A]^2\Rightarrow\frac1{[A]}=\frac1{[A]_0}+kt\), con \(t_{1/2}=1/(k[A]_0)\): cada vida media dura el doble que la anterior.`,
+String.raw`<b>Orden cero.</b> \([A]=[A]_0-kt\) y \(t_{1/2}=[A]_0/2k\). Aparece cuando un catalizador o una superficie están saturados.`,
+String.raw`<b>Identificar el orden.</b> Se grafican \([A]\), \(\ln[A]\) y \(1/[A]\) frente a \(t\): la que sale recta indica el orden, y su pendiente da \(\pm k\).`],
+see:String.raw`Las leyes integradas son EDO de variables separables: ver <a href="#t-edo-separables">EDO separables y crecimiento exponencial</a>.`,
+lab:tabs([['ct','Concentración',lab2('qve-cv',`${seg('qve-o','o',[['1','orden 1'],['2','orden 2'],['0','orden 0']])}${slider('qve-k','k',0.01,1,0.005,0.1)}${slider('qve-a0','[A]₀ (M)',0.1,2,0.01,1)}`,'qve-read',String.raw`Curva \([A](t)\) para el orden elegido. Las líneas verticales marcan vidas medias sucesivas: en primer orden están igualmente espaciadas; en segundo orden cada una dura el doble; en orden cero, la mitad.`)],
+ ['li','Linealización',lab2('qve-lv',`${seg('qve-o2','o',[['1','datos de orden 1'],['2','datos de orden 2'],['0','datos de orden 0']])}`,'qve-lread',String.raw`Las mismas medidas (con un poco de ruido experimental) graficadas de tres formas. Solo una sale recta: la lectura da el coeficiente de determinación \(R^2\) de cada ajuste lineal y el valor de \(k\) que se obtiene de la pendiente.`)]]),
+laws:[['Velocidad de reacción',String.raw`v=-\frac1a\frac{d[A]}{dt}=\frac1c\frac{d[C]}{dt}`,'Positiva y única para toda la reacción.'],
+['Ley de velocidad',String.raw`v=k[A]^m[B]^n`,'m, n: órdenes experimentales.'],
+['Orden 0',String.raw`[A]=[A]_0-kt,\qquad t_{1/2}=\frac{[A]_0}{2k}`,'k en M/s.'],
+['Orden 1',String.raw`\ln\frac{[A]}{[A]_0}=-kt,\qquad t_{1/2}=\frac{\ln2}{k}`,String.raw`k en s\(^{-1}\).`],
+['Orden 2',String.raw`\frac1{[A]}-\frac1{[A]_0}=kt,\qquad t_{1/2}=\frac{1}{k[A]_0}`,String.raw`k en M\(^{-1}\)s\(^{-1}\).`],
+['Órdenes por velocidades iniciales',String.raw`m=\frac{\ln(v_2/v_1)}{\ln([A]_2/[A]_1)}`,'Con las demás concentraciones fijas.']],
+ex:[String.raw`La descomposición del N\(_2\)O\(_5\) en CCl\(_4\) es de primer orden con \(k=6{,}2\times10^{-4}\ \text{s}^{-1}\) a 45 °C. Si \([\text{N}_2\text{O}_5]_0=0{,}50\) M, ¿cuánto queda tras 10 min y cuánto tarda en caer a 0,10 M?`,
+[String.raw`\(t_{1/2}=\ln2/k=0{,}693/6{,}2\times10^{-4}=1118\) s \(\approx18{,}6\) min.`,
+String.raw`Tras \(t=600\) s: \([A]=0{,}50\,e^{-6{,}2\times10^{-4}(600)}=0{,}50\,e^{-0{,}372}=0{,}34\) M.`,
+String.raw`Para 0,10 M: \(t=\dfrac{1}{k}\ln\dfrac{0{,}50}{0{,}10}=\dfrac{1{,}609}{6{,}2\times10^{-4}}=2{,}6\times10^3\) s \(\approx43\) min.`],
+'Pasar de 0,50 a 0,10 M requiere ln 5/ln 2 = 2,3 vidas medias, sea cual sea la concentración inicial.']}));
+
+V.push(topicPage({...T2('q2-arrhenius'),pre:'qar',ref:'cap. 13 (§13.4–13.6)',
+title:'Energía de activación, mecanismos y catálisis',
+lead:String.raw`Una regla práctica dice que muchas reacciones duplican su velocidad cada 10 °C. La razón es estadística: solo las colisiones con energía suficiente para superar una barrera reaccionan, y la fracción de moléculas que la superan crece exponencialmente con la temperatura. Un catalizador no cambia el destino de la reacción: abre un camino con una barrera más baja.`,
+res:[String.raw`<b>Teoría de colisiones.</b> \(k=Z\,p\,e^{-E_a/RT}\): frecuencia de choques \(Z\), factor estérico \(p\) (orientación correcta) y fracción de choques con energía mayor que \(E_a\).`,
+String.raw`<b>Estado de transición.</b> En la cima del perfil de energía hay un complejo activado efímero. \(E_a\) es la altura de esa barrera sobre los reactivos; la barrera inversa vale \(E_a-\Delta H\).`,
+String.raw`<b>Ecuación de Arrhenius.</b> \(k=Ae^{-E_a/RT}\), es decir \(\ln k=\ln A-\frac{E_a}{R}\frac1T\): la gráfica de \(\ln k\) frente a \(1/T\) es una recta de pendiente \(-E_a/R\).`,
+String.raw`<b>Dos temperaturas.</b> \(\ln\frac{k_2}{k_1}=\frac{E_a}{R}\Big(\frac1{T_1}-\frac1{T_2}\Big)\). Con \(E_a\approx50\) kJ/mol, pasar de 25 a 35 °C casi duplica \(k\).`,
+String.raw`<b>Mecanismos.</b> Una reacción global suele ser una secuencia de pasos elementales, cuya ley de velocidad sí sigue su molecularidad. El paso más lento (determinante) fija la velocidad; los intermediarios se forman y consumen.`,
+String.raw`<b>Catálisis.</b> El catalizador participa y se regenera; baja \(E_a\) por igual en sentido directo e inverso, así que acelera la llegada al equilibrio sin cambiar \(K\). Catálisis heterogénea (convertidor catalítico), homogénea y enzimática.`],
+see:String.raw`El factor \(e^{-E_a/RT}\) es la cola de la distribución de Boltzmann: ver la <a href="#q1-teoria-cinetica">distribución de Maxwell</a> y el <a href="#tme-canonico">conjunto canónico</a>.`,
+lab:tabs([['pe','Perfil de energía',lab2('qar-cv',`${slider('qar-ea','E_a (kJ/mol)',10,200,1,80)}${slider('qar-dh','ΔH (kJ/mol)',-150,100,1,-40)}${slider('qar-T','T (K)',200,1000,5,298)}${chk('qar-cat','con catalizador',false)}`,'qar-read',String.raw`Perfil de energía a lo largo de la coordenada de reacción. Con catalizador aparece un camino alternativo (naranja) con un intermediario y barreras menores. La lectura da la fracción de colisiones capaces de reaccionar y cuánto acelera el catalizador.`)],
+ ['ar','Gráfica de Arrhenius',lab2('qar-av',`${slider('qar-ea2','E_a (kJ/mol)',10,200,1,50)}${slider('qar-la','log₁₀ A (s⁻¹)',6,16,0.1,12)}${slider('qar-T2','T (K)',250,700,1,298)}`,'qar-aread',String.raw`\(\ln k\) frente a \(1/T\): una recta de pendiente \(-E_a/R\). El punto marca la temperatura elegida. La lectura da el factor por el que se multiplica \(k\) al subir 10 K.`)]]),
+laws:[['Arrhenius',String.raw`k=A\,e^{-E_a/RT}`,'A: factor preexponencial (frecuencia de colisiones × orientación).'],
+['Forma lineal',String.raw`\ln k=\ln A-\frac{E_a}{R}\cdot\frac1T`,'Pendiente −Ea/R en la gráfica de Arrhenius.'],
+['Dos temperaturas',String.raw`\ln\frac{k_2}{k_1}=\frac{E_a}{R}\Big(\frac1{T_1}-\frac1{T_2}\Big)`,'Elimina A.'],
+['Fracción activada',String.raw`f=e^{-E_a/RT}`,'Fracción de colisiones con energía relativa mayor que Ea (factor de Boltzmann).'],
+['Barrera inversa',String.raw`E_a^{\text{inv}}=E_a-\Delta H`,'Microrreversibilidad: el mismo estado de transición en ambos sentidos.'],
+['Eyring',String.raw`k=\frac{k_BT}{h}\,e^{-\Delta G^{\ddagger}/RT}`,'Teoría del estado de transición.']],
+ex:[String.raw`La constante de una reacción vale \(1{,}0\times10^{-3}\ \text{s}^{-1}\) a 300 K y \(1{,}0\times10^{-2}\ \text{s}^{-1}\) a 330 K. Calcula \(E_a\) y \(k\) a 350 K.`,
+[String.raw`\(\ln10=\dfrac{E_a}{8{,}314}\Big(\dfrac1{300}-\dfrac1{330}\Big)=\dfrac{E_a}{8{,}314}(3{,}030\times10^{-4})\).`,
+String.raw`\(E_a=\dfrac{2{,}303\times8{,}314}{3{,}030\times10^{-4}}=6{,}32\times10^4\) J/mol \(=63{,}2\) kJ/mol.`,
+String.raw`A 350 K: \(\ln\dfrac{k}{1{,}0\times10^{-3}}=\dfrac{63\,200}{8{,}314}\Big(\dfrac1{300}-\dfrac1{350}\Big)=3{,}62\Rightarrow k=3{,}7\times10^{-2}\ \text{s}^{-1}\).`],
+'Un aumento de 50 K multiplica la velocidad por 37.']}));
+
+/* ---- II · equilibrio ---- */
+V.push(topicPage({...T2('q2-equilibrio'),pre:'qeq',ref:'cap. 14',
+title:'Equilibrio químico y principio de Le Châtelier',
+lead:String.raw`En un recipiente cerrado, N\(_2\)O\(_4\) incoloro se disocia en NO\(_2\) pardo, y el NO\(_2\) se recombina. Al cabo de un rato el color deja de cambiar: no porque la reacción se detenga, sino porque las dos direcciones van igual de rápido. Ese equilibrio dinámico se describe con un solo número, la constante de equilibrio.`,
+res:[String.raw`<b>Equilibrio dinámico.</b> Las velocidades directa e inversa se igualan: \(k_d[A]^a[B]^b=k_i[C]^c[D]^d\) para pasos elementales, de donde \(K=k_d/k_i\).`,
+String.raw`<b>Ley de acción de masas.</b> Para \(aA+bB\rightleftharpoons cC+dD\): \(K_c=\frac{[C]^c[D]^d}{[A]^a[B]^b}\). Sólidos y líquidos puros no aparecen (su actividad es 1).`,
+String.raw`<b>Kp.</b> Con presiones parciales en atm: \(K_p=K_c(RT)^{\Delta n}\), con \(\Delta n\) el cambio en moles de gas.`,
+String.raw`<b>Cociente de reacción.</b> \(Q\) tiene la forma de \(K\) pero con concentraciones arbitrarias. Si \(Q<K\) la reacción avanza hacia productos; si \(Q>K\), hacia reactivos; si \(Q=K\), está en equilibrio.`,
+String.raw`<b>Tablas ICE.</b> Inicial, Cambio (con \(x\) y la estequiometría), Equilibrio; se sustituye en \(K\) y se resuelve para \(x\).`,
+String.raw`<b>Le Châtelier.</b> Un sistema perturbado se desplaza para contrarrestar la perturbación: añadir reactivo lo desplaza a productos; comprimir favorece el lado con menos moles de gas; calentar favorece el sentido endotérmico. Solo la temperatura cambia \(K\).`],
+see:String.raw`Por qué \(K\) depende solo de \(T\): \(\Delta G^\circ=-RT\ln K\), en <a href="#q2-termodinamica">Entropía, energía de Gibbs y equilibrio</a>.`,
+lab:lab2('qeq-cv',`<div style="display:flex;flex-wrap:wrap;gap:6px"><button class="btn ghost" id="qeq-a">+ N₂O₄</button><button class="btn ghost" id="qeq-b">+ NO₂</button><button class="btn ghost" id="qeq-c">comprimir (V/2)</button><button class="btn ghost" id="qeq-e">expandir (2V)</button><button class="btn ghost" id="qeq-r">reiniciar</button></div>${slider('qeq-T','T (K)',260,380,1,298)}`,'qeq-read',String.raw`N\(_2\)O\(_4\)(g) ⇌ 2NO\(_2\)(g), \(\Delta H^\circ=+57{,}2\) kJ/mol. El recipiente se oscurece con el NO\(_2\). Perturba el sistema con los botones o cambia la temperatura y observa cómo las concentraciones evolucionan hasta que \(Q\) vuelve a igualar a \(K\).`),
+laws:[['Constante de equilibrio',String.raw`K_c=\frac{[C]^c[D]^d}{[A]^a[B]^b}`,'Concentraciones de equilibrio en mol/L.'],
+['Relación Kp–Kc',String.raw`K_p=K_c(RT)^{\Delta n_{\text{gas}}}`,'R = 0,08206 L·atm/(mol·K).'],
+['Cinética y equilibrio',String.raw`K=\frac{k_{\text{directa}}}{k_{\text{inversa}}}`,'Para reacciones elementales (o el producto sobre todos los pasos).'],
+['Cociente de reacción',String.raw`Q<K\ \to\ \text{productos};\quad Q>K\ \to\ \text{reactivos}`,'Q se evalúa con las concentraciones del momento.'],
+['Reacciones combinadas',String.raw`K_{\text{inversa}}=\frac1K,\quad K(n\cdot\text{reacción})=K^n,\quad K_{1+2}=K_1K_2`,'Consecuencia de ΔG° = −RT ln K.'],
+['Van’t Hoff',String.raw`\ln\frac{K_2}{K_1}=-\frac{\Delta H^\circ}{R}\Big(\frac1{T_2}-\frac1{T_1}\Big)`,'Efecto de la temperatura sobre K.']],
+ex:[String.raw`A 430 °C, \(K_c=54{,}3\) para H\(_2\) + I\(_2\) ⇌ 2HI. Se colocan 0,500 mol de H\(_2\) y 0,500 mol de I\(_2\) en un recipiente de 1,00 L. Calcula las concentraciones de equilibrio.`,
+[String.raw`ICE: \([\text{H}_2]=[\text{I}_2]=0{,}500-x\), \([\text{HI}]=2x\).`,
+String.raw`\(54{,}3=\dfrac{(2x)^2}{(0{,}500-x)^2}\Rightarrow\sqrt{54{,}3}=7{,}37=\dfrac{2x}{0{,}500-x}\).`,
+String.raw`\(x=\dfrac{7{,}37(0{,}500)}{2+7{,}37}=0{,}393\) M.`,
+String.raw`\([\text{H}_2]=[\text{I}_2]=0{,}107\) M, \([\text{HI}]=0{,}786\) M. Comprobación: \(0{,}786^2/0{,}107^2=54\).`],
+'Como Δn = 0, la presión no afecta a este equilibrio.']}));
+
+/* ---- III · ácidos y bases ---- */
+V.push(topicPage({...T2('q2-acidos-bases'),pre:'qab',ref:'cap. 15',
+title:'Ácidos, bases y pH',
+lead:String.raw`El jugo gástrico tiene pH 1, la sangre 7,4 y la lejía 13: doce órdenes de magnitud en la concentración de protones. La escala logarítmica del pH, la constante del agua y las constantes de acidez permiten predecir cuánto se disocia cualquier ácido y qué especie domina a cada pH.`,
+res:[String.raw`<b>Brønsted-Lowry.</b> Ácido: dador de protones; base: aceptor. Cada ácido tiene su base conjugada: HA + H\(_2\)O ⇌ H\(_3\)O\(^+\) + A\(^-\). Cuanto más fuerte el ácido, más débil su base conjugada.`,
+String.raw`<b>Autoionización del agua.</b> \(K_w=[\text{H}^+][\text{OH}^-]=1{,}0\times10^{-14}\) a 25 °C. pH \(=-\log[\text{H}^+]\), pOH \(=-\log[\text{OH}^-]\), pH + pOH = 14. Neutro: pH 7 (solo a 25 °C).`,
+String.raw`<b>Ácidos fuertes y débiles.</b> Los fuertes (HCl, HNO\(_3\), H\(_2\)SO\(_4\) en su primera etapa) se disocian por completo. Los débiles tienen \(K_a=\frac{[\text{H}^+][\text{A}^-]}{[\text{HA}]}\) pequeña.`,
+String.raw`<b>Cálculo aproximado.</b> Para un ácido débil de concentración \(C\): \([\text{H}^+]\approx\sqrt{K_aC}\), válido si el porcentaje de ionización es menor del 5 %. Al diluir, el porcentaje de ionización aumenta.`,
+String.raw`<b>Pares conjugados.</b> \(K_aK_b=K_w\): pK\(_a\) + pK\(_b\) = 14. Las sales de ácido débil y base fuerte (CH\(_3\)COONa) dan disoluciones básicas; las de base débil y ácido fuerte (NH\(_4\)Cl), ácidas.`,
+String.raw`<b>Ácidos polipróticos.</b> Ceden protones por etapas con \(K_{a1}\gg K_{a2}\gg K_{a3}\). El pH lo fija casi siempre la primera disociación.`,
+String.raw`<b>Estructura y fuerza.</b> Los hidrácidos se fortalecen al bajar en el grupo (enlace H–X más débil: HF débil, HI fuerte); los oxoácidos, con más oxígenos y átomo central más electronegativo (HClO \(\ll\) HClO\(_4\)).`],
+lab:tabs([['ph','pH de un ácido débil',lab2('qab-cv',`${slider('qab-pka','pKa',1,11,0.01,4.76)}${slider('qab-lc','log₁₀ C (M)',-6,0,0.01,-1)}`,'qab-read',String.raw`pH exacto de un ácido monoprótico (morado) frente a la concentración, comparado con un ácido fuerte (gris) y con la aproximación \(\sqrt{K_aC}\) (discontinua). Al diluir, el ácido débil se parece cada vez más a uno fuerte; a concentraciones muy bajas el agua impone pH 7.`)],
+ ['es','Diagrama de especiación',lab2('qab-sv',`${sel('qab-ac',[['ac','ácido acético'],['hf','ácido fluorhídrico'],['nh','ion amonio'],['co','ácido carbónico'],['ph','ácido fosfórico'],['ci','ácido cítrico']])}${slider('qab-ph','pH',0,14,0.01,7.4)}`,'qab-sread',String.raw`Fracción de cada especie frente al pH. Donde se cruzan dos curvas, pH = pKa. A pH de la sangre (7,4), el ácido carbónico está casi todo como HCO₃⁻ y el fosfato como H₂PO₄⁻/HPO₄²⁻: los dos amortiguadores fisiológicos.`)]]),
+laws:[['Producto iónico del agua',String.raw`K_w=[\text{H}^+][\text{OH}^-]=1{,}0\times10^{-14}`,'A 25 °C; aumenta con la temperatura.'],
+['pH',String.raw`\text{pH}=-\log[\text{H}^+],\quad\text{pH}+\text{pOH}=14`,'Escala logarítmica de la acidez.'],
+['Constante de acidez',String.raw`K_a=\frac{[\text{H}^+][\text{A}^-]}{[\text{HA}]},\quad \text{p}K_a=-\log K_a`,'Mayor Ka, ácido más fuerte.'],
+['Pares conjugados',String.raw`K_aK_b=K_w`,'pKa + pKb = 14.'],
+['Ácido débil',String.raw`[\text{H}^+]\approx\sqrt{K_aC},\qquad \alpha=\frac{[\text{A}^-]}{C}\approx\sqrt{\frac{K_a}{C}}`,'Aproximación válida si α < 5 %.'],
+['Balance de cargas',String.raw`[\text{H}^+]=[\text{A}^-]+[\text{OH}^-]`,'Base del cálculo exacto.']],
+ex:[String.raw`Calcula el pH y el porcentaje de ionización de una disolución 0,10 M de ácido acético (\(K_a=1{,}8\times10^{-5}\)). Repite para 0,0010 M.`,
+[String.raw`0,10 M: \(x=\sqrt{1{,}8\times10^{-5}(0{,}10)}=1{,}34\times10^{-3}\) M, pH = 2,87, ionización \(1{,}34\times10^{-3}/0{,}10=1{,}3\%\) (la aproximación vale).`,
+String.raw`0,0010 M: la aproximación daría \(x=1{,}34\times10^{-4}\), un 13 %: no vale. Se resuelve \(x^2+K_ax-K_aC=0\).`,
+String.raw`\(x=\dfrac{-1{,}8\times10^{-5}+\sqrt{(1{,}8\times10^{-5})^2+4(1{,}8\times10^{-8})}}{2}=1{,}25\times10^{-4}\) M, pH = 3,90, ionización 12,5 %.`],
+'Diluir cien veces sube el pH solo 1 unidad, y el ácido pasa de estar ionizado un 1,3 % a un 12,5 %.']}));
+
+/* ---- IV · equilibrios iónicos ---- */
+V.push(topicPage({...T2('q2-amortiguadores'),pre:'qam',ref:'cap. 16 (§16.1–16.5)',
+title:'Amortiguadores y curvas de titulación',
+lead:String.raw`Añadir una gota de HCl concentrado a un litro de agua cambia su pH en tres unidades; añadirla a la sangre apenas lo mueve. La diferencia es un amortiguador: un ácido débil y su base conjugada en cantidades comparables, que neutralizan lo que se añada. La misma química explica la forma de las curvas de titulación.`,
+res:[String.raw`<b>Efecto del ion común.</b> Añadir A\(^-\) (como sal) a una disolución de HA desplaza HA ⇌ H\(^+\) + A\(^-\) a la izquierda: la ionización disminuye y el pH sube.`,
+String.raw`<b>Henderson-Hasselbalch.</b> \(\text{pH}=\text{p}K_a+\log\frac{[\text{A}^-]}{[\text{HA}]}\). Con cantidades iguales, pH = pKa. Se elige un ácido con pKa cercano al pH deseado (±1).`,
+String.raw`<b>Cómo amortigua.</b> El H\(^+\) añadido lo consume A\(^-\) (→ HA) y el OH\(^-\) añadido lo consume HA (→ A\(^-\)): solo cambia el cociente \([\text{A}^-]/[\text{HA}]\), que entra en un logaritmo.`,
+String.raw`<b>Capacidad.</b> Crece con la concentración total y es máxima cuando \([\text{A}^-]=[\text{HA}]\): \(\beta=2{,}303\,C\,\frac{K_a[\text{H}^+]}{(K_a+[\text{H}^+])^2}\).`,
+String.raw`<b>Titulación ácido débil–base fuerte.</b> pH inicial del ácido débil; zona amortiguadora con pH = pKa en la semiequivalencia; punto de equivalencia básico (la base conjugada hidroliza); después, exceso de OH\(^-\).`,
+String.raw`<b>Indicadores.</b> Son ácidos débiles cuyo par HIn/In\(^-\) tiene colores distintos. Viran en pKa(HIn) ± 1. Debe elegirse uno que vire dentro del salto vertical de la curva.`],
+lab:tabs([['ti','Curva de titulación',lab2('qam-cv',`${sel('qam-ac',[['4.76','ácido acético (pKa 4,76)'],['3.75','ácido fórmico (3,75)'],['3.17','ácido fluorhídrico (3,17)'],['9.25','ion amonio (9,25)'],['-7','HCl (fuerte)']])}${slider('qam-ca','[ácido] (M)',0.01,0.5,0.005,0.1)}${slider('qam-cb','[NaOH] (M)',0.01,0.5,0.005,0.1)}${slider('qam-vb','NaOH añadido (mL)',0,50,0.05,12.5)}`,'qam-read',String.raw`25,0 mL de ácido titulados con NaOH. pH exacto a partir del balance de cargas. Marcas: semiequivalencia (pH = pKa) y equivalencia. Compara el salto del ácido acético con el del HCl, y observa por qué el ion amonio es difícil de titular.`)],
+ ['bu','Amortiguador',lab2('qam-bv',`${slider('qam-c','concentración total (M)',0.01,1,0.01,0.2)}${slider('qam-r','log([A⁻]/[HA])',-1.5,1.5,0.01,0)}${slider('qam-add','ácido (−) o base (+) añadido (mol/L)',-0.2,0.2,0.001,0)}`,'qam-bread',String.raw`Un litro de amortiguador de acético/acetato (morado) frente a agua pura (gris) cuando se añade un ácido o una base fuertes. La pendiente casi plana de la curva morada es la capacidad amortiguadora.`)]]),
+laws:[['Henderson-Hasselbalch',String.raw`\text{pH}=\text{p}K_a+\log\frac{[\text{A}^-]}{[\text{HA}]}`,'Para un par conjugado; válida si las concentraciones no son muy bajas.'],
+['Capacidad amortiguadora',String.raw`\beta=\frac{dC_b}{d\,\text{pH}}\approx2{,}303\,C\frac{K_a[\text{H}^+]}{(K_a+[\text{H}^+])^2}`,'Máxima en pH = pKa: β = 0,576 C.'],
+['Semiequivalencia',String.raw`V_b=\tfrac12V_{\text{eq}}\ \Rightarrow\ \text{pH}=\text{p}K_a`,'Forma práctica de medir pKa.'],
+['pH en la equivalencia',String.raw`[\text{OH}^-]\approx\sqrt{\frac{K_w}{K_a}\,C_{\text{A}^-}}`,'Hidrólisis de la base conjugada.'],
+['Viraje del indicador',String.raw`\text{pH}=\text{p}K_{In}\pm1`,'El ojo distingue un color cuando domina por un factor 10.'],
+['Balance de cargas en la titulación',String.raw`[\text{H}^+]+[\text{Na}^+]=[\text{OH}^-]+[\text{A}^-]`,'Una ecuación en [H⁺] que vale en toda la curva.']],
+ex:[String.raw`Un litro de amortiguador contiene 1,00 mol de CH\(_3\)COOH y 1,00 mol de CH\(_3\)COONa (pK\(_a\) = 4,74). ¿Cuál es su pH antes y después de añadir 0,100 mol de HCl? Compáralo con añadir lo mismo a un litro de agua.`,
+[String.raw`Antes: pH = pKa + log(1,00/1,00) = 4,74.`,
+String.raw`El HCl convierte acetato en ácido acético: \(n_{A^-}=0{,}90\), \(n_{HA}=1{,}10\) mol.`,
+String.raw`Después: pH = 4,74 + log(0,90/1,10) = 4,74 − 0,087 = 4,65.`,
+String.raw`En agua: \([\text{H}^+]=0{,}100\) M, pH pasa de 7,00 a 1,00.`],
+'El amortiguador cambia 0,09 unidades donde el agua cambia 6.']}));
+
+V.push(topicPage({...T2('q2-solubilidad'),pre:'qso',ref:'cap. 16 (§16.6–16.11)',
+title:'Equilibrios de solubilidad',
+lead:String.raw`Los cálculos renales, las estalactitas, el esmalte dental y la radiografía con sulfato de bario dependen de un mismo equilibrio: el de una sal poco soluble con sus iones. Una sola constante, el producto de solubilidad, predice cuánto se disuelve, cuándo precipita y cómo separar iones.`,
+res:[String.raw`<b>Producto de solubilidad.</b> Para M\(_x\)A\(_y\)(s) ⇌ \(x\)M\(^{y+}\) + \(y\)A\(^{x-}\): \(K_{ps}=[\text{M}^{y+}]^x[\text{A}^{x-}]^y\). El sólido no aparece.`,
+String.raw`<b>Solubilidad molar.</b> Con \([\text{M}]=xs\) y \([\text{A}]=ys\): \(K_{ps}=x^xy^ys^{x+y}\), así que \(s=(K_{ps}/x^xy^y)^{1/(x+y)}\). Solo se pueden comparar \(K_{ps}\) de sales con la misma estequiometría.`,
+String.raw`<b>Ion común.</b> En presencia de un ion del precipitado la solubilidad baja drásticamente: AgCl en NaCl 0,10 M es un millón de veces menos soluble que en agua.`,
+String.raw`<b>¿Precipita?</b> Se compara el producto iónico \(Q\) con \(K_{ps}\): si \(Q>K_{ps}\) precipita hasta que \(Q=K_{ps}\); si \(Q<K_{ps}\) la disolución no está saturada.`,
+String.raw`<b>Precipitación selectiva.</b> Añadiendo poco a poco un anión, precipita primero la sal que necesita menos concentración de ese anión; así se separan Cl\(^-\), Br\(^-\) e I\(^-\) con Ag\(^+\).`,
+String.raw`<b>pH y complejos.</b> Las sales de aniones básicos (OH\(^-\), CO\(_3^{2-}\), F\(^-\)) se disuelven en ácido; la formación de iones complejos (Ag(NH\(_3\))\(_2^+\)) también aumenta la solubilidad.`],
+lab:tabs([['ic','Solubilidad e ion común',lab2('qso-cv',`${sel('qso-s',[['AgCl','AgCl'],['AgBr','AgBr'],['BaSO4','BaSO₄'],['CaF2','CaF₂'],['PbI2','PbI₂'],['Ag2CrO4','Ag₂CrO₄'],['Fe(OH)3','Fe(OH)₃'],['Ca3(PO4)2','Ca₃(PO₄)₂']])}${slider('qso-lc','log₁₀ [anión común] (M)',-7,0,0.01,-2)}`,'qso-read',String.raw`Solubilidad molar frente a la concentración del anión añadido (escalas logarítmicas). Mientras el ion común es menor que lo que aporta la propia sal, la solubilidad no cambia; luego cae con pendiente \(-y/x\).`)],
+ ['pr','¿Precipita?',lab2('qso-pv',`${sel('qso-s2',[['AgCl','AgNO₃ + NaCl → AgCl'],['BaSO4','BaCl₂ + Na₂SO₄ → BaSO₄'],['PbI2','Pb(NO₃)₂ + KI → PbI₂'],['CaF2','CaCl₂ + NaF → CaF₂']])}${slider('qso-m1','log₁₀ [catión] (M)',-6,0,0.01,-3)}${slider('qso-m2','log₁₀ [anión] (M)',-6,0,0.01,-3)}`,'qso-pread',String.raw`Se mezclan volúmenes iguales de las dos disoluciones (las concentraciones se reducen a la mitad). La barra compara log Q con log K<sub>ps</sub>.`)]]),
+laws:[['Producto de solubilidad',String.raw`K_{ps}=[\text{M}^{y+}]^x[\text{A}^{x-}]^y`,'Para MₓAᵧ(s) en equilibrio con su disolución saturada.'],
+['Solubilidad molar',String.raw`s=\Big(\frac{K_{ps}}{x^x\,y^y}\Big)^{1/(x+y)}`,'Sin iones comunes ni reacciones secundarias.'],
+['Ion común',String.raw`s\approx\frac{1}{x}\Big(\frac{K_{ps}}{c^{\,y}}\Big)^{1/x}`,'Si la concentración c del anión añadido domina.'],
+['Criterio de precipitación',String.raw`Q>K_{ps}\Rightarrow\text{precipita}`,'Q: producto iónico con las concentraciones tras mezclar.'],
+['Constante de formación',String.raw`K_f=\frac{[\text{ML}_n]}{[\text{M}][\text{L}]^n}`,'Los complejos estables aumentan la solubilidad.'],
+['Disolución en ácido',String.raw`K=\frac{K_{ps}}{K_a}`,'Para MA(s) + H⁺ ⇌ M⁺ + HA.']],
+ex:[String.raw`La solubilidad del sulfato de calcio es 0,67 g/L. Calcula su \(K_{ps}\) (136,1 g/mol).`,
+[String.raw`\(s=0{,}67/136{,}1=4{,}9\times10^{-3}\) mol/L.`,
+String.raw`CaSO\(_4\) ⇌ Ca\(^{2+}\) + SO\(_4^{2-}\): \([\text{Ca}^{2+}]=[\text{SO}_4^{2-}]=s\).`,
+String.raw`\(K_{ps}=s^2=(4{,}9\times10^{-3})^2=2{,}4\times10^{-5}\).`],
+'Es una sal «poco soluble» bastante soluble: por eso el yeso se disuelve lentamente con la lluvia.']}));
+
+/* ---- V · termodinámica ---- */
+V.push(topicPage({...T2('q2-termodinamica'),pre:'qtd',ref:'cap. 17',
+title:'Entropía, energía de Gibbs y equilibrio',
+lead:String.raw`El hielo funde espontáneamente a 10 °C aunque absorba calor. Liberar energía no basta para explicar la espontaneidad: también cuenta la entropía, el número de microestados accesibles. La energía de Gibbs combina ambas a temperatura y presión constantes, y su valor estándar fija la constante de equilibrio.`,
+res:[String.raw`<b>Entropía.</b> Boltzmann: \(S=k_B\ln W\), con \(W\) el número de microestados. Aumenta al pasar de sólido a líquido a gas, al disolver, al aumentar el número de moléculas de gas y al subir la temperatura.`,
+String.raw`<b>Segunda ley.</b> En todo proceso espontáneo \(\Delta S_{\text{univ}}=\Delta S_{\text{sis}}+\Delta S_{\text{ent}}>0\). A \(P\) y \(T\) constantes, \(\Delta S_{\text{ent}}=-\Delta H_{\text{sis}}/T\).`,
+String.raw`<b>Tercera ley.</b> La entropía de un cristal perfecto a 0 K es cero; así se tabulan entropías absolutas \(S^\circ\), y \(\Delta S^\circ=\sum\nu S^\circ(\text{prod})-\sum\nu S^\circ(\text{react})\).`,
+String.raw`<b>Energía de Gibbs.</b> \(G=H-TS\). Multiplicando la segunda ley por \(-T\): \(\Delta G=\Delta H-T\Delta S=-T\Delta S_{\text{univ}}<0\) para todo proceso espontáneo a \(T\) y \(P\) constantes.`,
+String.raw`<b>Cuatro casos.</b> \(\Delta H<0,\Delta S>0\): siempre espontánea. \(\Delta H>0,\Delta S<0\): nunca. Si los signos coinciden, la temperatura decide, con cruce en \(T^*=\Delta H/\Delta S\).`,
+String.raw`<b>G y equilibrio.</b> \(\Delta G=\Delta G^\circ+RT\ln Q\). En equilibrio \(\Delta G=0\) y \(Q=K\): \(\Delta G^\circ=-RT\ln K\). Un \(\Delta G^\circ\) de \(-5{,}7\) kJ/mol equivale a \(K=10\) a 25 °C.`,
+String.raw`<b>Acoplamiento.</b> Una reacción desfavorable puede ocurrir si se acopla a otra muy favorable: la hidrólisis del ATP (\(\Delta G^\circ\approx-31\) kJ/mol) impulsa la síntesis biológica.`],
+see:String.raw`La entropía estadística y los potenciales termodinámicos en <a href="#tme-boltzmann">Entropía de Boltzmann</a> y <a href="#tme-potenciales">Ecuación fundamental y potenciales</a>.`,
+lab:tabs([['hs','Plano ΔH–ΔS',lab2('qtd-cv',`${sel('qtd-rx',[['0','CaCO₃ → CaO + CO₂'],['1','N₂ + 3H₂ → 2NH₃'],['2','H₂O(s) → H₂O(l)'],['3','N₂O₄ → 2NO₂'],['4','2H₂ + O₂ → 2H₂O(l)'],['5','NH₄NO₃(s) → NH₄⁺ + NO₃⁻ (ac)'],['6','2H₂O(l) → 2H₂ + O₂']])}${slider('qtd-T','T (K)',100,2000,1,298)}`,'qtd-read',String.raw`Cada punto es una reacción con sus \(\Delta H^\circ\) y \(\Delta S^\circ\). La recta \(\Delta H=T\Delta S\) separa la región espontánea (sombreada) de la no espontánea; al subir \(T\), la recta gira. Elige una reacción para ver su \(\Delta G^\circ\) y su \(K\).`)],
+ ['gt','ΔG° frente a T',lab2('qtd-gv',`${sel('qtd-rx2',[['0','CaCO₃ → CaO + CO₂'],['1','N₂ + 3H₂ → 2NH₃'],['2','H₂O(s) → H₂O(l)'],['3','N₂O₄ → 2NO₂'],['5','NH₄NO₃(s) → NH₄⁺ + NO₃⁻ (ac)']])}${slider('qtd-T2','T (K)',100,1500,1,298)}`,'qtd-gread',String.raw`Con \(\Delta H^\circ\) y \(\Delta S^\circ\) aproximadamente constantes, \(\Delta G^\circ(T)\) es una recta de pendiente \(-\Delta S^\circ\). Donde corta el eje, \(K=1\). La lectura da \(K\) a la temperatura elegida.`)]]),
+laws:[['Entropía de Boltzmann',String.raw`S=k_B\ln W`,'W: número de microestados compatibles.'],
+['Segunda ley',String.raw`\Delta S_{\text{univ}}=\Delta S_{\text{sis}}+\Delta S_{\text{ent}}>0`,'Proceso espontáneo.'],
+['Energía de Gibbs',String.raw`\Delta G=\Delta H-T\Delta S`,'ΔG < 0: espontáneo a T y P constantes.'],
+['G fuera del equilibrio',String.raw`\Delta G=\Delta G^\circ+RT\ln Q`,'Q: cociente de reacción.'],
+['G y K',String.raw`\Delta G^\circ=-RT\ln K`,'La conexión entre termodinámica y equilibrio.'],
+['Entropía de transición',String.raw`\Delta S_{\text{tr}}=\frac{\Delta H_{\text{tr}}}{T_{\text{tr}}}`,'Fusión o ebullición en equilibrio (Trouton: ΔS_vap ≈ 88 J/mol·K).']],
+ex:[String.raw`Para CaCO\(_3\)(s) → CaO(s) + CO\(_2\)(g), \(\Delta H^\circ=177{,}8\) kJ/mol y \(\Delta S^\circ=160{,}5\) J/(mol·K). Calcula \(\Delta G^\circ\) y \(K_p\) a 25 °C, y la temperatura a partir de la cual la descomposición es favorable.`,
+[String.raw`\(\Delta G^\circ=177{,}8-298(0{,}1605)=177{,}8-47{,}8=130{,}0\) kJ/mol.`,
+String.raw`\(K_p=e^{-130\,000/(8{,}314\cdot298)}=e^{-52{,}5}=1{,}6\times10^{-23}\): \(P_{CO_2}\) en equilibrio es despreciable.`,
+String.raw`\(\Delta G^\circ=0\) cuando \(T=\Delta H^\circ/\Delta S^\circ=177\,800/160{,}5=1108\) K \(\approx835\) °C.`],
+'Por eso la cal viva se fabrica en hornos a unos 900 °C.']}));
+
+/* ---- VI · electroquímica ---- */
+V.push(topicPage({...T2('q2-electroquimica'),pre:'qel',ref:'cap. 18',
+title:'Pilas, ecuación de Nernst y electrólisis',
+lead:String.raw`Una reacción redox espontánea transfiere electrones; si se separan las dos semirreacciones y se unen con un cable, esos electrones hacen trabajo eléctrico. La fuerza electromotriz de la pila mide directamente la energía de Gibbs de la reacción, y depende de las concentraciones según la ecuación de Nernst.`,
+res:[String.raw`<b>Celda galvánica.</b> Oxidación en el ánodo (−), reducción en el cátodo (+), electrones por el circuito externo e iones por el puente salino. Notación: Zn | Zn\(^{2+}\) ‖ Cu\(^{2+}\) | Cu.`,
+String.raw`<b>Potenciales estándar.</b> Se miden frente al electrodo estándar de hidrógeno (0 V). \(E^\circ_{\text{celda}}=E^\circ_{\text{cátodo}}-E^\circ_{\text{ánodo}}\). Multiplicar una semirreacción no cambia su \(E^\circ\) (es intensivo).`,
+String.raw`<b>Energía y potencial.</b> \(\Delta G=-nFE\), con \(F=96\,485\) C/mol. Una pila con \(E>0\) es espontánea. En condiciones estándar, \(E^\circ=\frac{RT}{nF}\ln K\).`,
+String.raw`<b>Ecuación de Nernst.</b> De \(\Delta G=\Delta G^\circ+RT\ln Q\): \(E=E^\circ-\frac{RT}{nF}\ln Q\), a 25 °C \(E=E^\circ-\frac{0{,}0592}{n}\log Q\). La pila se agota cuando \(Q\) alcanza \(K\) y \(E=0\).`,
+String.raw`<b>Pilas de concentración.</b> Dos electrodos iguales con concentraciones distintas dan \(E=\frac{0{,}0592}{n}\log\frac{c_{\text{cát}}}{c_{\text{án}}}\). Así funcionan el electrodo de pH y el potencial de membrana de las neuronas.`,
+String.raw`<b>Electrólisis.</b> Una fuente externa fuerza una reacción no espontánea. Leyes de Faraday: la masa depositada es \(m=\frac{It}{nF}\mathcal M\).`,
+String.raw`<b>Corrosión.</b> El hierro se oxida en una pila local con el O\(_2\) disuelto como cátodo. Se protege con un metal de sacrificio más activo (galvanizado con Zn) o con corriente impresa.`],
+lab:tabs([['pi','Construye una pila',lab2('qel-cv',`${sel('qel-a',[['Li','Li'],['Mg','Mg'],['Al','Al'],['Zn','Zn'],['Fe','Fe'],['Ni','Ni'],['Sn','Sn'],['Pb','Pb'],['H','H₂ (EEH)'],['Cu','Cu'],['Ag','Ag'],['Au','Au']],'Zn')}${sel('qel-b',[['Li','Li'],['Mg','Mg'],['Al','Al'],['Zn','Zn'],['Fe','Fe'],['Ni','Ni'],['Sn','Sn'],['Pb','Pb'],['H','H₂ (EEH)'],['Cu','Cu'],['Ag','Ag'],['Au','Au']],'Cu')}${slider('qel-ca','log₁₀ [ion] izquierda',-4,1,0.01,0)}${slider('qel-cb','log₁₀ [ion] derecha',-4,1,0.01,0)}`,'qel-read',String.raw`Elige el metal de cada semicelda y la concentración de su ion. El voltímetro da el potencial de Nernst a 25 °C; la flecha muestra el sentido de los electrones (del ánodo al cátodo). Para H se usa el electrodo de hidrógeno con P = 1 atm.`)],
+ ['el','Electrólisis',lab2('qel-ev',`${sel('qel-m',[['Cu','Cu²⁺ → Cu'],['Ag','Ag⁺ → Ag'],['Zn','Zn²⁺ → Zn'],['Ni','Ni²⁺ → Ni'],['Al','Al³⁺ → Al (fundido)']])}${slider('qel-I','corriente (A)',0.1,20,0.1,2)}${slider('qel-t','tiempo (min)',1,240,1,60)}`,'qel-eread',String.raw`Masa depositada en el cátodo según las leyes de Faraday. La barra crece linealmente con la carga \(Q=It\).`)]]),
+laws:[['Potencial de la celda',String.raw`E^\circ_{\text{celda}}=E^\circ_{\text{cát}}-E^\circ_{\text{án}}`,'Potenciales de reducción estándar.'],
+['Gibbs y potencial',String.raw`\Delta G=-nFE,\qquad \Delta G^\circ=-nFE^\circ`,'F = 96 485 C/mol de electrones.'],
+['Potencial y K',String.raw`E^\circ=\frac{RT}{nF}\ln K=\frac{0{,}0592}{n}\log K`,'A 25 °C.'],
+['Ecuación de Nernst',String.raw`E=E^\circ-\frac{RT}{nF}\ln Q`,'Dependencia con las concentraciones.'],
+['Leyes de Faraday',String.raw`m=\frac{Q}{nF}\,\mathcal M=\frac{It}{nF}\,\mathcal M`,'Q: carga que circula.'],
+['Trabajo eléctrico máximo',String.raw`w_{\max}=-nFE`,'Igual a ΔG: la pila convierte energía química en trabajo sin pasar por calor.']],
+ex:[String.raw`Calcula la fem de la pila Zn | Zn\(^{2+}\)(1,0 M) ‖ Cu\(^{2+}\)(0,010 M) | Cu a 25 °C, su \(\Delta G^\circ\) y su \(K\). (E° Zn\(^{2+}\)/Zn = −0,76 V; Cu\(^{2+}\)/Cu = +0,34 V.)`,
+[String.raw`\(E^\circ=0{,}34-(-0{,}76)=1{,}10\) V; Zn + Cu\(^{2+}\) → Zn\(^{2+}\) + Cu, \(n=2\).`,
+String.raw`\(Q=[\text{Zn}^{2+}]/[\text{Cu}^{2+}]=1{,}0/0{,}010=100\).`,
+String.raw`\(E=1{,}10-\dfrac{0{,}0592}{2}\log100=1{,}10-0{,}059=1{,}04\) V.`,
+String.raw`\(\Delta G^\circ=-2(96\,485)(1{,}10)=-212\) kJ/mol; \(K=10^{2(1{,}10)/0{,}0592}=10^{37{,}2}\approx1{,}5\times10^{37}\).`],
+'Reducir cien veces el Cu²⁺ solo baja 0,06 V: el potencial depende del logaritmo de las concentraciones.']}));
+
+/* ---- VII · química nuclear ---- */
+V.push(topicPage({...T2('q2-nuclear'),pre:'qnu',ref:'cap. 19',
+title:'Química nuclear',
+lead:String.raw`En las reacciones químicas los núcleos son espectadores; en las nucleares, los protagonistas. Las energías son un millón de veces mayores, los elementos se transmutan y la masa se convierte apreciablemente en energía. Para el químico, la radiactividad es además un reloj y un trazador.`,
+res:[String.raw`<b>Ecuaciones nucleares.</b> Se conservan el número másico \(A\) y el número atómico \(Z\): \(^{238}_{92}\)U → \(^{234}_{90}\)Th + \(^4_2\)He.`,
+String.raw`<b>Estabilidad.</b> Los núcleos estables están en una banda de \(N/Z\) que sube de 1 a 1,5. Los ricos en neutrones emiten β\(^-\); los ricos en protones, β\(^+\) o capturan un electrón; los muy pesados, α. Los números mágicos (2, 8, 20, 28, 50, 82, 126) dan estabilidad extra.`,
+String.raw`<b>Energía de enlace.</b> \(\Delta E=\Delta m\,c^2\) con el defecto de masa. La energía de enlace por nucleón es máxima cerca del \(^{56}\)Fe (8,8 MeV): la fusión de ligeros y la fisión de pesados liberan energía.`,
+String.raw`<b>Cinética de primer orden.</b> \(N=N_0e^{-\lambda t}\), \(t_{1/2}=\ln2/\lambda\), actividad \(\mathcal A=\lambda N\) (Bq). La vida media no depende de la temperatura ni del estado químico.`,
+String.raw`<b>Datación.</b> El \(^{14}\)C (5730 años) para restos orgánicos de hasta unos 50 000 años; el \(^{238}\)U/\(^{206}\)Pb y el \(^{40}\)K/\(^{40}\)Ar para rocas.`,
+String.raw`<b>Fisión y fusión.</b> La fisión del \(^{235}\)U libera unos 200 MeV y neutrones que sostienen una reacción en cadena. La fusión D + T → \(^4\)He + n libera 17,6 MeV, pero exige temperaturas de \(10^8\) K.`,
+String.raw`<b>Aplicaciones.</b> Trazadores (\(^{131}\)I en la tiroides, \(^{99m}\)Tc en imagen médica), radioterapia (\(^{60}\)Co), y efectos biológicos medidos en sieverts.`],
+see:String.raw`El tratamiento físico completo, de la fórmula semiempírica a las ecuaciones de Bateman, está en <a href="#nuclear-particulas">Física nuclear y de partículas</a>.`,
+lab:lab2('qnu-cv',`${sel('qnu-i',[['C','carbono-14 (5730 años)'],['I','yodo-131 (8,02 días)'],['T','tecnecio-99m (6,01 horas)'],['K','cobalto-60 (5,27 años)'],['R','radón-222 (3,82 días)'],['U','uranio-238 (4,47×10⁹ años)']])}${slider('qnu-t','tiempo (en vidas medias)',0,8,0.01,1)}`,'qnu-read',String.raw`Izquierda: 400 núcleos; cada uno decae al azar (gris). Derecha: la fracción que queda frente a la curva \(e^{-\lambda t}\). Con pocos núcleos se ven las fluctuaciones estadísticas; la ley exponencial es un promedio.`),
+laws:[['Conservación',String.raw`\sum A\ \text{y}\ \sum Z\ \text{se conservan}`,'En toda ecuación nuclear.'],
+['Equivalencia masa-energía',String.raw`\Delta E=\Delta m\,c^2,\qquad 1\ \text{u}\,c^2=931{,}5\ \text{MeV}`,'Defecto de masa.'],
+['Ley de desintegración',String.raw`N=N_0e^{-\lambda t},\qquad t_{1/2}=\frac{\ln2}{\lambda}`,'Primer orden.'],
+['Actividad',String.raw`\mathcal A=-\frac{dN}{dt}=\lambda N`,'1 Bq = 1 desintegración/s; 1 Ci = 3,7×10¹⁰ Bq.'],
+['Datación',String.raw`t=\frac{t_{1/2}}{\ln2}\ln\frac{\mathcal A_0}{\mathcal A}`,'A₀: actividad inicial (o actual en materia viva).'],
+['Energía de una reacción nuclear',String.raw`Q=\big(\textstyle\sum m_{\text{react}}-\sum m_{\text{prod}}\big)c^2`,'Q > 0: exoenergética.']],
+ex:[String.raw`Un trozo de madera de una tumba tiene una actividad de \(^{14}\)C de 0,186 Bq por gramo de carbono, frente a 0,255 Bq/g en madera actual. ¿Qué edad tiene?`,
+[String.raw`\(\lambda=\ln2/5730=1{,}21\times10^{-4}\ \text{año}^{-1}\).`,
+String.raw`\(t=\dfrac{1}{\lambda}\ln\dfrac{0{,}255}{0{,}186}=\dfrac{0{,}316}{1{,}21\times10^{-4}}=2{,}6\times10^3\) años.`],
+'La madera tiene unos 2600 años: mucho menos que una vida media, por eso la actividad bajó solo un 27 %.']}));
 /* inserción de las vistas antes de la página de ejercicios */
 {const anchor=document.querySelector('.view[data-view="ejercicios"]');const tmp=document.createElement('div');tmp.innerHTML=V.join('\n');
  [...tmp.children].forEach(n=>anchor.parentNode.insertBefore(n,anchor));}
@@ -1089,6 +1347,286 @@ LABS['q1-coligativas']=function(sec){
   function draw(){drawR();drawG();}
   return {draw};};
 
+
+/* ================= LABORATORIOS · QUÍMICA GENERAL II ================= */
+/* bisección en log10 de [H+] para una función creciente en h (f(h)=0) */
+function solveH(f){let lo=-15,hi=1;for(let k=0;k<80;k++){const m=(lo+hi)/2;f(10**m)>0?hi=m:lo=m;}return 10**((lo+hi)/2);}
+const KW=1e-14;
+function linfit(xs,ys){const n=xs.length,mx=xs.reduce((a,b)=>a+b)/n,my=ys.reduce((a,b)=>a+b)/n;let sxy=0,sxx=0,syy=0;xs.forEach((x,i)=>{sxy+=(x-mx)*(ys[i]-my);sxx+=(x-mx)**2;syy+=(ys[i]-my)**2;});const m=sxy/sxx;return {m,b:my-m*mx,r2:sxy*sxy/(sxx*syy)};}
+
+/* ---------- I · velocidad ---------- */
+LABS['q2-velocidad']=function(sec){
+  const cv=$('#qve-cv',sec),rd=$('#qve-read',sec),lv=$('#qve-lv',sec),lrd=$('#qve-lread',sec);
+  let ord='1',ord2='1';segm(sec,'qve-o','o',v=>{ord=v;draw();});segm(sec,'qve-o2','o',v=>{ord2=v;draw();});
+  const gk=sl(sec,'qve-k',v=>nf(v,3),()=>draw()),ga=sl(sec,'qve-a0',v=>nf(v,2),()=>draw());
+  const A=(o,k,a0,t)=>o==='0'?Math.max(0,a0-k*t):o==='1'?a0*Math.exp(-k*t):1/(1/a0+k*t);
+  const th=(o,k,a0)=>o==='0'?a0/(2*k):o==='1'?Math.LN2/k:1/(k*a0);
+  function drawC(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.6,380,260);
+    const k=gk(),a0=ga(),t1=th(ord,k,a0),tmax=ord==='2'?6*t1:4.2*t1;
+    const P=axes(ctx,{l:52,t:20,w:w-68,h:h-56,xr:[0,tmax],yr:[0,a0*1.1],xl:'t (s)',yl:'[A] (M)'});
+    let t=0,c=a0,j=0;const marks=[];while(j<6){const tt=th(ord,k,c);if(!isFinite(tt)||t+tt>tmax)break;t+=tt;c/=2;marks.push(t);j++;}
+    marks.forEach((m,i)=>{line(ctx,P.X(m),P.Y(0),P.X(m),P.Y(A(ord,k,a0,m)),K.b,1.3,[3,3]);label(ctx,'t½',P.X(m),P.Y(A(ord,k,a0,m))-10,K.b,'center','middle','600 10px Inter, sans-serif');});
+    curve(ctx,P,t=>A(ord,k,a0,t),0,tmax,K.q,3);
+    const un={0:'M·s⁻¹',1:'s⁻¹',2:'M⁻¹·s⁻¹'}[ord];
+    rd.innerHTML=row('orden',ord)+row('k',nf(k,3)+' '+un)+row('[A]₀',nf(a0,2)+' M')+sep+row('primera vida media',nf(t1,2)+' s')+
+      marks.slice(1,4).map((m,i)=>row(`vida media n.º ${i+2}`,nf(m-marks[i],2)+' s')).join('')+row('v inicial = k[A]₀ⁿ',sci(k*a0**+ord,3)+' M/s')+
+      rowT(ord==='1'?'Primer orden: todas las vidas medias son iguales.':ord==='2'?'Segundo orden: cada vida media dura el doble que la anterior.':'Orden cero: cada vida media dura la mitad; la reacción termina en t = [A]₀/k.');}
+  function drawL(){if(!vis(lv))return;const {ctx,w,h}=fit(lv,.55,340,240);
+    const k=ord2==='0'?0.08:ord2==='1'?0.12:0.25,a0=1,tm=ord2==='0'?11:ord2==='1'?18:30;
+    const ts=[...Array(10)].map((_,i)=>tm*i/9),noise=[0.012,-0.01,0.008,-0.015,0.01,-0.006,0.014,-0.009,0.005,-0.012];
+    const cs=ts.map((t,i)=>Math.max(0.02,A(ord2,k,a0,t)*(1+noise[i])));
+    const tr=[['[A]',c=>c],['ln[A]',c=>Math.log(c)],['1/[A]',c=>1/c]],pw=(w-20)/3;let txt='';
+    tr.forEach(([nm,f],j)=>{const ys=cs.map(f),fit_=linfit(ts,ys),mn=Math.min(...ys),mx=Math.max(...ys),pad=(mx-mn)*.12||1;
+      const lin=fit_.r2>0.995;
+      const P=axes(ctx,{l:10+j*pw+36,t:24,w:pw-48,h:h-60,xr:[0,tm],yr:[mn-pad,mx+pad],xl:'t',yl:nm});
+      curve(ctx,P,t=>fit_.m*t+fit_.b,0,tm,lin?K.r:K.ax,lin?2.5:1.5,lin?null:[4,4]);
+      ts.forEach((t,i)=>dot(ctx,P.X(t),P.Y(ys[i]),3.5,lin?K.r:K.q));
+      label(ctx,'R² = '+nf(fit_.r2,4),P.o.l+P.o.w/2,12,lin?K.r:K.mut,'center');
+      txt+=row(nm+' frente a t','R² = '+nf(fit_.r2,4)+(lin?` → <span class="qu-ok">recta</span>, k = ${nf(Math.abs(fit_.m),3)}`:''));});
+    lrd.innerHTML=txt+rowT('La recta revela el orden: [A] (orden 0), ln[A] (orden 1) o 1/[A] (orden 2).');}
+  function draw(){drawC();drawL();}
+  return {draw};};
+
+/* ---------- I · Arrhenius ---------- */
+LABS['q2-arrhenius']=function(sec){
+  const cv=$('#qar-cv',sec),rd=$('#qar-read',sec),cat=$('#qar-cat',sec),av=$('#qar-av',sec),ard=$('#qar-aread',sec);
+  const gea=sl(sec,'qar-ea',v=>v,()=>draw()),gdh=sl(sec,'qar-dh',v=>v,()=>draw()),gT=sl(sec,'qar-T',v=>v,()=>draw());
+  const ge2=sl(sec,'qar-ea2',v=>v,()=>draw()),gla=sl(sec,'qar-la',v=>nf(v,1),()=>draw()),gT2=sl(sec,'qar-T2',v=>v,()=>draw());
+  cat.addEventListener('change',()=>draw());
+  const cosi=pts=>x=>{let i=0;while(i<pts.length-2&&x>pts[i+1][0])i++;const [x0,y0]=pts[i],[x1,y1]=pts[i+1],s=clamp((x-x0)/(x1-x0),0,1);return y0+(y1-y0)*(1-Math.cos(Math.PI*s))/2;};
+  function drawP(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.6,380,260);
+    const Ea=Math.max(gea(),gdh()+5),dH=gdh(),T=gT(),Ec=Ea*0.55;
+    const prof=x=>x<=0.5?Ea*Math.sin(Math.PI*x)**2:dH+(Ea-dH)*Math.sin(Math.PI*x)**2;
+    const Ec2=Math.max(dH+0.3*Ea,0.45*Ea),Ei=0.25*Math.min(Ec,Ec2)+0.5*Math.min(0,dH);
+    const profC=cosi([[0,0],[0.25,Ec],[0.5,Ei],[0.75,Ec2],[1,dH]]);
+    const lo=Math.min(0,dH,Ei)-20,hi=Ea*1.15+10;
+    const P=axes(ctx,{l:52,t:20,w:w-68,h:h-56,xr:[0,1],yr:[lo,hi],xt:[],xl:'coordenada de reacción',yl:'E (kJ/mol)'});
+    if(cat.checked)curve(ctx,P,profC,0,1,K.f,2.5,[6,4],400);
+    curve(ctx,P,prof,0,1,K.q,3,null,400);
+    line(ctx,P.X(0),P.Y(0),P.X(.5),P.Y(0),K.ax,1,[3,3]);arrow(ctx,P.X(.47),P.Y(0),P.X(.47),P.Y(Ea),K.b,2);label(ctx,'Eₐ',P.X(.44),P.Y(Ea/2),K.b,'right');
+    line(ctx,P.X(.5),P.Y(dH),P.X(1),P.Y(dH),K.ax,1,[3,3]);arrow(ctx,P.X(.9),P.Y(0),P.X(.9),P.Y(dH),K.a,2);label(ctx,'ΔH',P.X(.92),P.Y(dH/2),K.a,'left');
+    label(ctx,'reactivos',P.X(.06),P.Y(0)-12,K.ink,'center');label(ctx,'productos',P.X(.94),P.Y(dH)-12,K.ink,'center');label(ctx,'‡',P.X(.5),P.Y(Ea)-12,K.ink,'center');
+    const f=Math.exp(-Ea*1000/(R*T)),fc=Math.exp(-Ec*1000/(R*T));
+    rd.innerHTML=row('Eₐ directa',Ea+' kJ/mol')+row('Eₐ inversa = Eₐ − ΔH',nf(Ea-dH,0)+' kJ/mol')+row('ΔH',dH+' kJ/mol ('+(dH<0?'exotérmica':'endotérmica')+')')+sep+
+      row('fracción e<sup>−Eₐ/RT</sup> a '+T+' K',sci(f,3))+row('k(T+10)/k(T)',nf(Math.exp(Ea*1000/R*(1/T-1/(T+10))),2))+
+      (cat.checked?sep+row('Eₐ con catalizador',nf(Ec,0)+' kJ/mol')+row('aceleración k<sub>cat</sub>/k',sci(fc/f,3)):'')+
+      rowT(cat.checked?'El catalizador baja ambas barreras por igual: ΔH y K no cambian.':'Activa el catalizador para ver un camino alternativo.');}
+  function drawA(){if(!vis(av))return;const {ctx,w,h}=fit(av,.6,380,260);
+    const Ea=ge2()*1000,lA=gla()*Math.LN10,T=gT2(),lnk=t=>lA-Ea/(R*t);
+    const x0=1/700,x1=1/250,ys=[lnk(700),lnk(250)];
+    const P=axes(ctx,{l:56,t:20,w:w-72,h:h-56,xr:[x0*1000,x1*1000],yr:[Math.min(...ys)-1,Math.max(...ys)+1],xl:'1000/T (K⁻¹)',yl:'ln k'});
+    curve(ctx,P,x=>lnk(1000/x),x0*1000,x1*1000,K.q,3);dot(ctx,P.X(1000/T),P.Y(lnk(T)),6,K.b,'#fff');
+    label(ctx,'pendiente = −Eₐ/R = '+nf(-Ea/R,0)+' K',P.o.l+P.o.w-4,P.o.t+12,K.q,'right');
+    const k=Math.exp(lnk(T));
+    ard.innerHTML=row('T',T+' K')+row('k = A e<sup>−Eₐ/RT</sup>',sci(k,3)+' s⁻¹')+row('t½ (si es de primer orden)',k>0?(Math.LN2/k<1e6?nf(Math.LN2/k,3)+' s':sci(Math.LN2/k,3)+' s'):'∞')+sep+
+      row('k(T+10)/k(T)',nf(Math.exp(Ea/R*(1/T-1/(T+10))),2))+rowT('La «regla de los 10 grados» (k se duplica) corresponde a Eₐ ≈ 53 kJ/mol cerca de 300 K.');}
+  function draw(){drawP();drawA();}
+  return {draw};};
+
+/* ---------- II · equilibrio N2O4 ⇌ 2NO2 ---------- */
+LABS['q2-equilibrio']=function(sec){
+  const cv=$('#qeq-cv',sec),rd=$('#qeq-read',sec);
+  const gT=sl(sec,'qeq-T',v=>v,()=>{});
+  const Kc=T=>4.63e-3*Math.exp(-57200/R*(1/T-1/298.15)),kf=2;
+  let a=0.1,b=0,t=0,hist=[],ev=[];
+  const reset=()=>{a=0.1;b=0;t=0;hist=[];ev=[];};
+  const evt=(s,f)=>{f();ev.push([t,s]);};
+  $('#qeq-a',sec).onclick=()=>evt('+N₂O₄',()=>a+=0.05);$('#qeq-b',sec).onclick=()=>evt('+NO₂',()=>b+=0.05);
+  $('#qeq-c',sec).onclick=()=>evt('V/2',()=>{a*=2;b*=2;});$('#qeq-e',sec).onclick=()=>evt('2V',()=>{a/=2;b/=2;});$('#qeq-r',sec).onclick=reset;
+  function step(dt){const K=Kc(gT()),kr=kf/K;for(let i=0;i<40;i++){const h=dt/40,r=kf*a-kr*b*b;a-=r*h;b+=2*r*h;a=Math.max(a,0);b=Math.max(b,0);}t+=dt;hist.push([t,a,b]);if(hist.length>1200)hist.shift();}
+  function draw(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.6,380,260);
+    const T=gT(),K=Kc(T),Q=a>0?b*b/a:Infinity;
+    /* recipiente */
+    const bw=w*.24;rrect(ctx,14,30,bw,h-60,10,`rgba(170,70,20,${clamp(b*12,0.03,0.9)})`,K.ink,2);
+    label(ctx,'NO₂ pardo',14+bw/2,h-16,K.mut,'center','middle','11px Inter, sans-serif');
+    const t0=Math.max(0,t-30),mx=Math.max(0.12,...hist.map(p=>Math.max(p[1],p[2])))*1.1;
+    const P=axes(ctx,{l:bw+60,t:20,w:w-bw-76,h:h-56,xr:[t0,t0+30],yr:[0,mx],xl:'t (s)',yl:'c (M)'});
+    ctx.save();clipBox(ctx,P.o);
+    [[1,K.a],[2,K.b]].forEach(([j,col])=>{ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();hist.forEach((p,i)=>{const x=P.X(p[0]),y=P.Y(p[j]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();});
+    ev.forEach(e=>{if(e[0]>=t0){line(ctx,P.X(e[0]),P.o.t,P.X(e[0]),P.o.t+P.o.h,K.ax,1,[3,3]);label(ctx,e[1],P.X(e[0])+3,P.o.t+10,K.mut);}});
+    ctx.restore();ctx.restore();
+    label(ctx,'N₂O₄',P.o.l+P.o.w-4,P.Y(a)-10,K.a,'right');label(ctx,'NO₂',P.o.l+P.o.w-4,P.Y(b)-10,K.b,'right');
+    const dir=Math.abs(Q/K-1)<0.01?'en equilibrio':Q<K?'Q < K: avanza hacia NO₂':'Q > K: retrocede hacia N₂O₄';
+    rd.innerHTML=row('T',T+' K')+row('K<sub>c</sub>(T)',sci(K,3))+row('K<sub>p</sub> = K<sub>c</sub>RT',sci(K*RL*T,3))+sep+
+      row('[N₂O₄]',nf(a,4)+' M')+row('[NO₂]',nf(b,4)+' M')+row('Q = [NO₂]²/[N₂O₄]',sci(Q,3))+rowT(dir)+
+      rowT('Al calentar, K crece (reacción endotérmica); al comprimir, el sistema forma N₂O₄ (menos moles de gas).');}
+  function tick(dt){step(dt);draw();}
+  reset();for(let i=0;i<5;i++)step(0.2);
+  return {draw,tick};};
+
+/* ---------- III · ácidos y bases ---------- */
+const ACIDS={ac:['ácido acético',[4.76],['CH₃COOH','CH₃COO⁻']],hf:['ácido fluorhídrico',[3.17],['HF','F⁻']],nh:['ion amonio',[9.25],['NH₄⁺','NH₃']],
+ co:['ácido carbónico',[6.35,10.33],['H₂CO₃','HCO₃⁻','CO₃²⁻']],ph:['ácido fosfórico',[2.15,7.20,12.35],['H₃PO₄','H₂PO₄⁻','HPO₄²⁻','PO₄³⁻']],ci:['ácido cítrico',[3.13,4.76,6.40],['H₃Cit','H₂Cit⁻','HCit²⁻','Cit³⁻']]};
+function fractions(pKs,h){const Ks=pKs.map(p=>10**-p),n=Ks.length,terms=[];let prod=1;for(let i=0;i<=n;i++){terms.push(h**(n-i)*prod);if(i<n)prod*=Ks[i];}const D=terms.reduce((a,b)=>a+b);return terms.map(t=>t/D);}
+function pHweak(Ka,C){return -Math.log10(solveH(h=>h-Ka*C/(h+Ka)-KW/h));}
+LABS['q2-acidos-bases']=function(sec){
+  const cv=$('#qab-cv',sec),rd=$('#qab-read',sec),sv=$('#qab-sv',sec),srd=$('#qab-sread',sec),ac=$('#qab-ac',sec);
+  const gpk=sl(sec,'qab-pka',v=>nf(v,2),()=>draw()),glc=sl(sec,'qab-lc',v=>nf(v,2),()=>draw()),gph=sl(sec,'qab-ph',v=>nf(v,2),()=>draw());
+  ac.addEventListener('change',()=>draw());
+  function drawP(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.6,380,260);
+    const Ka=10**-gpk(),lc=glc(),C=10**lc;
+    const P=axes(ctx,{l:48,t:20,w:w-64,h:h-56,xr:[-6,0],yr:[0,8],xl:'log₁₀ C',yl:'pH'});
+    curve(ctx,P,x=>-Math.log10(solveH(h=>h-10**x-KW/h)),-6,0,K.ax,2);
+    curve(ctx,P,x=>-Math.log10(Math.sqrt(Ka*10**x)),-6,0,K.f,1.8,[5,4]);
+    curve(ctx,P,x=>pHweak(Ka,10**x),-6,0,K.q,3,null,200);
+    const pH=pHweak(Ka,C),hh=10**-pH,al=Ka/(hh+Ka);dot(ctx,P.X(lc),P.Y(pH),6,K.b,'#fff');
+    const ap=-Math.log10(Math.sqrt(Ka*C));
+    rd.innerHTML=row('K<sub>a</sub>',sci(Ka,3))+row('C',sci(C,3)+' M')+sep+row('pH exacto',nf(pH,3))+row('pH con √(K<sub>a</sub>C)',nf(ap,3)+(Math.abs(ap-pH)>0.05?' <span class="qu-no">(no válida)</span>':' <span class="qu-ok">(válida)</span>'))+
+      row('ionización α',nf(100*al,2)+' %')+row('pH de un ácido fuerte igual',nf(-Math.log10(solveH(h=>h-C-KW/h)),3));}
+  function drawS(){if(!vis(sv))return;const {ctx,w,h}=fit(sv,.6,380,260);
+    const [nm,pKs,sp]=ACIDS[ac.value],pH=gph(),COL=[K.a,K.q,K.b,K.r];
+    const P=axes(ctx,{l:44,t:20,w:w-60,h:h-56,xr:[0,14],yr:[0,1.05],xl:'pH',yl:'fracción'});
+    sp.forEach((s,i)=>{curve(ctx,P,x=>fractions(pKs,10**-x)[i],0,14,COL[i],3);const xm=i===0?Math.max(0.6,pKs[0]-1.6):i===sp.length-1?Math.min(13.4,pKs[i-1]+1.6):(pKs[i-1]+pKs[i])/2;label(ctx,s,P.X(xm),P.Y(fractions(pKs,10**-xm)[i])-12,COL[i],'center');});
+    pKs.forEach(p=>line(ctx,P.X(p),P.Y(0),P.X(p),P.Y(0.5),K.ax,1,[3,3]));
+    line(ctx,P.X(pH),P.o.t,P.X(pH),P.Y(0),K.ink,1.5);
+    const fr=fractions(pKs,10**-pH);
+    srd.innerHTML=`<div style="font-weight:600;margin-bottom:6px">${nm}</div>`+pKs.map((p,i)=>row('pK<sub>a'+(pKs.length>1?i+1:'')+'</sub>',nf(p,2))).join('')+sep+row('pH',nf(pH,2))+sp.map((s,i)=>row('α('+s+')',nf(100*fr[i],2)+' %')).join('');}
+  function draw(){drawP();drawS();}
+  return {draw};};
+
+/* ---------- IV · amortiguadores y titulación ---------- */
+const INDS=[['violeta de metilo',0.5,1.5],['naranja de metilo',3.1,4.4],['rojo de metilo',4.4,6.2],['azul de bromotimol',6.0,7.6],['fenolftaleína',8.2,10.0],['amarillo de alizarina',10.1,12.0]];
+LABS['q2-amortiguadores']=function(sec){
+  const cv=$('#qam-cv',sec),rd=$('#qam-read',sec),as=$('#qam-ac',sec),bv=$('#qam-bv',sec),brd=$('#qam-bread',sec);
+  const gca=sl(sec,'qam-ca',v=>nf(v,3),()=>draw()),gcb=sl(sec,'qam-cb',v=>nf(v,3),()=>draw()),gvb=sl(sec,'qam-vb',v=>nf(v,2),()=>draw());
+  const gc=sl(sec,'qam-c',v=>nf(v,2),()=>draw()),gr=sl(sec,'qam-r',v=>nf(v,2),()=>draw()),gad=sl(sec,'qam-add',v=>nf(v,3),()=>draw());
+  as.addEventListener('change',()=>draw());
+  const Va=25;
+  const pHt=(Ka,Ca,Cb,vb)=>{const Vt=Va+vb,CT=Ca*Va/Vt,Na=Cb*vb/Vt;return -Math.log10(solveH(h=>h+Na-KW/h-CT*Ka/(h+Ka)));};
+  function drawT(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.62,400,270);
+    const pKa=+as.value,Ka=10**-pKa,Ca=gca(),Cb=gcb(),vb=gvb(),veq=Ca*Va/Cb;
+    const P=axes(ctx,{l:44,t:20,w:w-60,h:h-56,xr:[0,50],yr:[0,14],xl:'V NaOH (mL)',yl:'pH'});
+    curve(ctx,P,v=>pHt(Ka,Ca,Cb,v),0,50,K.q,3,null,500);
+    if(veq<=50){line(ctx,P.X(veq),P.o.t,P.X(veq),P.Y(0),K.b,1.3,[3,3]);label(ctx,'equivalencia',P.X(veq)+4,P.o.t+10,K.b);}
+    if(pKa>0&&veq/2<=50){dot(ctx,P.X(veq/2),P.Y(pHt(Ka,Ca,Cb,veq/2)),5,K.a);label(ctx,'pH = pKa',P.X(veq/2)+8,P.Y(pHt(Ka,Ca,Cb,veq/2))+12,K.a);}
+    const pH=pHt(Ka,Ca,Cb,vb);dot(ctx,P.X(vb),P.Y(pH),6,K.b,'#fff');
+    const pe=veq<=50?pHt(Ka,Ca,Cb,veq):null,ind=pe!=null?INDS.filter(i=>pe>=i[1]-0.3&&pe<=i[2]+0.3).map(i=>i[0]).join(', '):'';
+    const zone=vb<0.01?'disolución inicial del ácido':vb<veq*0.98?(pKa>0?'zona amortiguadora (HA/A⁻)':'antes de la equivalencia'):vb<=veq*1.02?'punto de equivalencia':'exceso de NaOH';
+    rd.innerHTML=row('V equivalencia',nf(veq,2)+' mL')+row('pH inicial',nf(pHt(Ka,Ca,Cb,0),2))+(pe!=null?row('pH en la equivalencia',nf(pe,2)):'')+sep+
+      row('V añadido',nf(vb,2)+' mL')+row('pH',nf(pH,2))+rowT(zone)+(ind?rowT('Indicadores adecuados: '+ind+'.'):'');}
+  function drawB(){if(!vis(bv))return;const {ctx,w,h}=fit(bv,.6,380,260);
+    const Ka=1.8e-5,C=gc(),r=10**gr(),cA=C*r/(1+r),cHA=C/(1+r),ad=gad();
+    const pHb=x=>-Math.log10(solveH(h=>h+cA+Math.max(x,0)-KW/h-C*Ka/(h+Ka)-Math.max(-x,0))),pHw=x=>-Math.log10(solveH(h=>h+Math.max(x,0)-KW/h-Math.max(-x,0)));
+    /* el acetato aporta Na+ = cA */
+    const P=axes(ctx,{l:44,t:20,w:w-60,h:h-56,xr:[-0.2,0.2],yr:[0,14],xl:'mol/L añadidos (− ácido, + base)',yl:'pH'});
+    curve(ctx,P,pHw,-0.2,0.2,K.ax,2,null,400);curve(ctx,P,pHb,-0.2,0.2,K.q,3,null,400);
+    dot(ctx,P.X(ad),P.Y(pHb(ad)),6,K.b,'#fff');dot(ctx,P.X(ad),P.Y(pHw(ad)),5,K.ax);
+    const p0=pHb(0),p1=pHb(ad),hh=10**-p0,beta=2.303*C*Ka*hh/(Ka+hh)**2;
+    brd.innerHTML=row('[CH₃COOH]',nf(cHA,3)+' M')+row('[CH₃COO⁻]',nf(cA,3)+' M')+row('pH (Henderson-Hasselbalch)',nf(4.74+Math.log10(r),2))+row('pH exacto',nf(p0,2))+sep+
+      row('tras añadir '+nf(Math.abs(ad),3)+(ad<0?' M de HCl':' M de NaOH'),'pH '+nf(p1,2)+' (Δ = '+nf(p1-p0,2)+')')+row('agua pura con lo mismo','pH '+nf(pHw(ad),2))+row('capacidad β',nf(beta,3)+' mol/(L·pH)')+
+      rowT(Math.abs(ad)>Math.min(cA,cHA)?'Se agotó un componente del par: el amortiguador se rompe.':'Mientras quede ácido y base conjugada en cantidad, el pH apenas cambia.');}
+  function draw(){drawT();drawB();}
+  return {draw};};
+
+/* ---------- IV · solubilidad ---------- */
+const SALT={AgCl:[1.6e-10,1,1],AgBr:[7.7e-13,1,1],BaSO4:[1.1e-10,1,1],CaF2:[3.9e-11,1,2],PbI2:[1.4e-8,1,2],Ag2CrO4:[1.1e-12,2,1],'Fe(OH)3':[1.1e-36,1,3],'Ca3(PO4)2':[1.2e-26,3,2]};
+LABS['q2-solubilidad']=function(sec){
+  const cv=$('#qso-cv',sec),rd=$('#qso-read',sec),ss=$('#qso-s',sec),pv=$('#qso-pv',sec),prd=$('#qso-pread',sec),s2=$('#qso-s2',sec);
+  const glc=sl(sec,'qso-lc',v=>nf(v,2),()=>draw()),gm1=sl(sec,'qso-m1',v=>nf(v,2),()=>draw()),gm2=sl(sec,'qso-m2',v=>nf(v,2),()=>draw());
+  [ss,s2].forEach(x=>x.addEventListener('change',()=>draw()));
+  const sol=(Ksp,x,y,c)=>{let lo=-40,hi=1;for(let k=0;k<100;k++){const m=(lo+hi)/2,s=10**m;(x*s)**x*(y*s+c)**y>Ksp?hi=m:lo=m;}return 10**((lo+hi)/2);};
+  function drawI(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.6,380,260);
+    const [Ksp,x,y]=SALT[ss.value],c=10**glc(),s0=sol(Ksp,x,y,0),s=sol(Ksp,x,y,c);
+    const ys=[-7,0].map(l=>Math.log10(sol(Ksp,x,y,10**l))),lo=Math.floor(Math.min(...ys))-1,hi=Math.ceil(Math.max(...ys))+1;
+    const P=axes(ctx,{l:52,t:20,w:w-68,h:h-56,xr:[-7,0],yr:[lo,hi],xl:'log₁₀ [anión añadido]',yl:'log₁₀ s'});
+    curve(ctx,P,l=>Math.log10(sol(Ksp,x,y,10**l)),-7,0,K.q,3,null,200);line(ctx,P.o.l,P.Y(Math.log10(s0)),P.o.l+P.o.w,P.Y(Math.log10(s0)),K.ax,1.3,[4,4]);
+    dot(ctx,P.X(glc()),P.Y(Math.log10(s)),6,K.b,'#fff');
+    const M=molar(ss.value);
+    rd.innerHTML=row('K<sub>ps</sub>',sci(Ksp,2))+row('estequiometría',x+' catión : '+y+' anión')+row('s en agua pura',sci(s0,3)+' M = '+sci(s0*M,3)+' g/L')+sep+
+      row('[anión añadido]',sci(c,2)+' M')+row('s con ion común',sci(s,3)+' M')+row('reducción',sci(s0/s,3)+' veces');}
+  function drawQ(){if(!vis(pv))return;const {ctx,w,h}=fit(pv,.45,280,200);
+    const [Ksp,x,y]=SALT[s2.value],cm=10**gm1()/2,ca=10**gm2()/2,Q=cm**x*ca**y,lq=Math.log10(Q),lk=Math.log10(Ksp);
+    const lo=Math.min(lq,lk)-2,hi=Math.max(lq,lk,0)+1,X=v=>30+(v-lo)/(hi-lo)*(w-60);
+    rrect(ctx,30,h/2-12,w-60,24,6,'rgba(0,0,0,.04)',K.ax,1);
+    ctx.save();ctx.fillStyle=Q>Ksp?'rgba(201,42,42,.35)':'rgba(43,138,62,.35)';ctx.fillRect(30,h/2-12,X(lq)-30,24);ctx.restore();
+    line(ctx,X(lk),h/2-26,X(lk),h/2+26,K.ink,2.5);label(ctx,'log Kps = '+nf(lk,2),X(lk),h/2-34,K.ink,'center');label(ctx,'log Q = '+nf(lq,2),X(lq),h/2+36,Q>Ksp?K.w:K.r,'center');
+    prd.innerHTML=row('[catión] tras mezclar',sci(cm,3)+' M')+row('[anión] tras mezclar',sci(ca,3)+' M')+row('Q',sci(Q,3))+row('K<sub>ps</sub>',sci(Ksp,2))+sep+
+      row('resultado',Q>Ksp?'<span class="qu-no">precipita</span>':'<span class="qu-ok">no precipita</span>');}
+  function draw(){drawI();drawQ();}
+  return {draw};};
+
+/* ---------- V · termodinámica ---------- */
+const GRX=[['CaCO₃ → CaO + CO₂',177.8,160.5],['N₂ + 3H₂ → 2NH₃',-92.6,-199],['H₂O(s) → H₂O(l)',6.01,22.0],['N₂O₄ → 2NO₂',57.2,175.8],['2H₂ + O₂ → 2H₂O(l)',-571.6,-326.6],['NH₄NO₃(s) → iones (ac)',25.7,108.7],['2H₂O(l) → 2H₂ + O₂',571.6,326.6]];
+LABS['q2-termodinamica']=function(sec){
+  const cv=$('#qtd-cv',sec),rd=$('#qtd-read',sec),rx=$('#qtd-rx',sec),gv=$('#qtd-gv',sec),grd=$('#qtd-gread',sec),rx2=$('#qtd-rx2',sec);
+  const gT=sl(sec,'qtd-T',v=>v,()=>draw()),gT2=sl(sec,'qtd-T2',v=>v,()=>draw());[rx,rx2].forEach(x=>x.addEventListener('change',()=>draw()));
+  const info=(r,T)=>{const dG=r[1]-T*r[2]/1000,K=Math.exp(-dG*1000/(R*T)),Ts=r[1]/(r[2]/1000);
+    return row('ΔH°',nf(r[1],1)+' kJ/mol')+row('ΔS°',nf(r[2],1)+' J/(mol·K)')+row('ΔG° a '+T+' K',`<span class="${dG<0?'qu-ok':'qu-no'}">${nf(dG,1)} kJ/mol</span>`)+row('K',sci(K,3))+
+      row('T* = ΔH°/ΔS°',(r[1]*r[2]>0?nf(Ts,0)+' K ('+nf(Ts-273.15,0)+' °C)':'no existe'))+
+      rowT(r[1]<0&&r[2]>0?'Espontánea a toda temperatura.':r[1]>0&&r[2]<0?'No espontánea a ninguna temperatura.':r[1]<0?'Espontánea por debajo de T*: la entalpía manda a baja T.':'Espontánea por encima de T*: la entropía manda a alta T.');};
+  function drawH(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.62,400,270);
+    const T=gT(),sel=+rx.value;
+    const P=axes(ctx,{l:56,t:20,w:w-72,h:h-56,xr:[-350,350],yr:[-650,650],xl:'ΔS° (J/mol·K)',yl:'ΔH° (kJ/mol)'});
+    ctx.save();clipBox(ctx,P.o);ctx.fillStyle='rgba(43,138,62,.12)';ctx.beginPath();ctx.moveTo(P.X(-350),P.Y(-350*T/1000));ctx.lineTo(P.X(350),P.Y(350*T/1000));ctx.lineTo(P.X(350),P.Y(-650));ctx.lineTo(P.X(-350),P.Y(-650));ctx.closePath();ctx.fill();ctx.restore();ctx.restore();
+    line(ctx,P.X(0),P.o.t,P.X(0),P.o.t+P.o.h,K.ax,1);line(ctx,P.o.l,P.Y(0),P.o.l+P.o.w,P.Y(0),K.ax,1);
+    curve(ctx,P,s=>s*T/1000,-350,350,K.q,2.5);label(ctx,'ΔG° = 0 a '+T+' K',P.X(300),P.Y(300*T/1000)+(T<1500?-12:12),K.q,'right');
+    label(ctx,'espontánea',P.X(200),P.Y(-560),K.r,'center');
+    GRX.forEach((r,i)=>{dot(ctx,P.X(r[2]),P.Y(r[1]),i===sel?7:4,i===sel?K.b:K.ink,i===sel?'#fff':null);});
+    label(ctx,GRX[sel][0],P.X(GRX[sel][2])+(GRX[sel][2]>0?-10:10),P.Y(GRX[sel][1])-14,K.b,GRX[sel][2]>0?'right':'left');
+    rd.innerHTML=`<div style="font-weight:600;margin-bottom:6px">${GRX[sel][0]}</div>`+info(GRX[sel],T);}
+  function drawG(){if(!vis(gv))return;const {ctx,w,h}=fit(gv,.6,380,260);
+    const r=GRX[+rx2.value],T=gT2(),f=t=>r[1]-t*r[2]/1000,ys=[f(0),f(1500)];
+    const P=axes(ctx,{l:56,t:20,w:w-72,h:h-56,xr:[0,1500],yr:[Math.min(...ys,0)-20,Math.max(...ys,0)+20],xl:'T (K)',yl:'ΔG° (kJ/mol)'});
+    line(ctx,P.o.l,P.Y(0),P.o.l+P.o.w,P.Y(0),K.ax,1.2);curve(ctx,P,f,0,1500,K.q,3);dot(ctx,P.X(T),P.Y(f(T)),6,K.b,'#fff');
+    const Ts=r[1]/(r[2]/1000);if(Ts>0&&Ts<1500){line(ctx,P.X(Ts),P.o.t,P.X(Ts),P.o.t+P.o.h,K.b,1.3,[3,3]);label(ctx,'K = 1',P.X(Ts)+4,P.o.t+10,K.b);}
+    grd.innerHTML=`<div style="font-weight:600;margin-bottom:6px">${r[0]}</div>`+info(r,T);}
+  function draw(){drawH();drawG();}
+  return {draw};};
+
+/* ---------- VI · electroquímica ---------- */
+const HALF={Li:[1,-3.05,6.941],Mg:[2,-2.37,24.31],Al:[3,-1.66,26.98],Zn:[2,-0.76,65.38],Fe:[2,-0.44,55.85],Ni:[2,-0.25,58.69],Sn:[2,-0.14,118.71],Pb:[2,-0.13,207.2],H:[2,0,2.016],Cu:[2,0.34,63.55],Ag:[1,0.80,107.87],Au:[3,1.50,196.97]};
+const ION={Li:'Li⁺',Mg:'Mg²⁺',Al:'Al³⁺',Zn:'Zn²⁺',Fe:'Fe²⁺',Ni:'Ni²⁺',Sn:'Sn²⁺',Pb:'Pb²⁺',H:'H⁺',Cu:'Cu²⁺',Ag:'Ag⁺',Au:'Au³⁺'};
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+LABS['q2-electroquimica']=function(sec){
+  const cv=$('#qel-cv',sec),rd=$('#qel-read',sec),sa=$('#qel-a',sec),sb=$('#qel-b',sec),ev=$('#qel-ev',sec),erd=$('#qel-eread',sec),sm=$('#qel-m',sec);
+  const gca=sl(sec,'qel-ca',v=>sciT(10**v,2)+' M',()=>draw()),gcb=sl(sec,'qel-cb',v=>sciT(10**v,2)+' M',()=>draw());
+  const gI=sl(sec,'qel-I',v=>nf(v,1),()=>draw()),gt=sl(sec,'qel-t',v=>v,()=>draw());
+  [sa,sb,sm].forEach(x=>x.addEventListener('change',()=>draw()));
+  /* potencial de reducción de Nernst para Mⁿ⁺/M (para H: 2H⁺/H₂, P = 1 atm) */
+  const Ered=(m,c)=>{const [n,E0]=HALF[m];return m==='H'?E0+0.05916*Math.log10(c):E0+0.05916/n*Math.log10(c);};
+  function drawC(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.6,380,260);
+    const A=sa.value,B=sb.value,ca=10**gca(),cb=10**gcb(),EA=Ered(A,ca),EB=Ered(B,cb);
+    const cat=EB>=EA?'B':'A',Ec=Math.abs(EB-EA);
+    const bx=[w*.27,w*.73],by=h*.62,bw=Math.min(130,w*.3),bh=h*.42;
+    [[A,ca,0],[B,cb,1]].forEach(([m,c,i])=>{const x=bx[i];rrect(ctx,x-bw/2,by-bh/2,bw,bh,8,'rgba(36,83,201,'+clamp(0.08+0.06*(Math.log10(c)+4),0.06,0.4)+')',K.ink,2);
+      rrect(ctx,x-9,by-bh/2-30,18,bh*.62,3,m==='H'?'#ddd':'#a8a29e',K.ink,1.5);label(ctx,m==='H'?'Pt (H₂)':m,x,by+bh/2+14,K.ink,'center');label(ctx,ION[m]+' '+sciT(c,2)+' M',x,by+bh/2-14,K.mut,'center','middle','11px Inter, sans-serif');
+      const isCat=(i===1&&cat==='B')||(i===0&&cat==='A');label(ctx,isCat?'cátodo (+)':'ánodo (−)',x,by-bh/2-42,isCat?K.r:K.b,'center');});
+    poly(ctx,[[bx[0]+bw/2-14,by-bh/2+10],[bx[0]+bw/2-14,by-bh/2-16],[bx[1]-bw/2+14,by-bh/2-16],[bx[1]-bw/2+14,by-bh/2+10]],K.mut,6);
+    label(ctx,'puente salino',w/2,by-bh/2-28,K.mut,'center','middle','11px Inter, sans-serif');
+    poly(ctx,[[bx[0],by-bh/2-30],[bx[0],24],[bx[1],24],[bx[1],by-bh/2-30]],K.ink,2);
+    rrect(ctx,w/2-46,10,92,30,8,'#fff',K.ink,2);label(ctx,nf(Ec,3)+' V',w/2,25,K.ink,'center','middle','700 14px "JetBrains Mono", monospace');
+    const xa=cat==='B'?bx[0]+30:bx[1]-30,xb=cat==='B'?w/2-60:w/2+60;arrow(ctx,xa,24,xb,24,K.f,3);label(ctx,'e⁻',(xa+xb)/2,40,K.f,'center');
+    const an=cat==='B'?A:B,ct=cat==='B'?B:A,[nA,E0a]=HALF[an],[nC,E0c]=HALF[ct],n=nA*nC/gcd(nA,nC),E0=E0c-E0a;
+    const dG=-n*FAR*Ec/1000,K_=10**(n*E0/0.05916);
+    rd.innerHTML=row('E ('+ION[A]+'/'+A+')',nf(EA,3)+' V')+row('E ('+ION[B]+'/'+B+')',nf(EB,3)+' V')+sep+row('ánodo (oxidación)',an)+row('cátodo (reducción)',ct)+row('E°<sub>celda</sub>',nf(E0,3)+' V')+row('E (Nernst)',`<b>${nf(Ec,3)} V</b>`)+
+      row('n',n)+row('ΔG = −nFE',nf(dG,1)+' kJ/mol')+row('K',K_<1e300?sci(K_,3):'> 10³⁰⁰')+(A===B?rowT('Pila de concentración: el electrodo más diluido es el ánodo.'):'');}
+  function drawE(){if(!vis(ev))return;const {ctx,w,h}=fit(ev,.45,280,200);
+    const m=sm.value,[n,,M]=HALF[m],I=gI(),t=gt()*60,Q=I*t,mol=Q/(n*FAR),mass=mol*M,mx=20*240*60/(n*FAR)*M;
+    rrect(ctx,30,h/2-14,w-60,28,6,null,K.ax,1);ctx.save();ctx.fillStyle='rgba(126,34,206,.45)';ctx.fillRect(30,h/2-14,(w-60)*Math.sqrt(mass/mx),28);ctx.restore();
+    label(ctx,nf(mass,3)+' g de '+m,w/2,h/2-30,K.ink,'center');
+    erd.innerHTML=row('carga Q = It',nf(Q,0)+' C')+row('moles de e⁻ = Q/F',sci(Q/FAR,4))+row('electrones por átomo n',n)+row('moles de '+m,sci(mol,4))+sep+row('masa depositada',`<b>${nf(mass,3)} g</b>`)+
+      rowT(m==='Al'?'El aluminio se obtiene por electrólisis de alúmina fundida en criolita (Hall-Héroult): 3 electrones por átomo lo hacen caro en energía.':'Barra en escala de raíz cuadrada para que quepan todos los casos.');}
+  function draw(){drawC();drawE();}
+  return {draw};};
+
+/* ---------- VII · química nuclear ---------- */
+const ISO={C:['carbono-14',5730,'años'],I:['yodo-131',8.02,'días'],T:['tecnecio-99m',6.01,'horas'],K:['cobalto-60',5.27,'años'],R:['radón-222',3.82,'días'],U:['uranio-238',4.47e9,'años']};
+LABS['q2-nuclear']=function(sec){
+  const cv=$('#qnu-cv',sec),rd=$('#qnu-read',sec),si=$('#qnu-i',sec);
+  const gt=sl(sec,'qnu-t',v=>nf(v,2),()=>draw());si.addEventListener('change',()=>draw());
+  const U=[];for(let i=0;i<400;i++)U.push(Math.random());
+  function draw(){if(!vis(cv))return;const {ctx,w,h}=fit(cv,.55,360,240);
+    const x=gt(),[nm,th,un]=ISO[si.value],surv=Math.pow(0.5,x);
+    const gw=Math.min(w*.42,h-30),cs=gw/20;let alive=0;
+    U.forEach((u,i)=>{const ok=u<surv;if(ok)alive++;dot(ctx,14+(i%20+.5)*cs,14+(Math.floor(i/20)+.5)*cs,cs*.36,ok?K.q:'#c9c6d1');});
+    const P=axes(ctx,{l:gw+60,t:20,w:w-gw-76,h:h-56,xr:[0,8],yr:[0,1.05],xl:'t / t½',yl:'N/N₀'});
+    curve(ctx,P,t=>Math.pow(0.5,t),0,8,K.q,3);dot(ctx,P.X(x),P.Y(alive/400),6,K.b,'#fff');
+    for(let k=1;k<=4;k++)line(ctx,P.X(k),P.Y(0),P.X(k),P.Y(Math.pow(.5,k)),K.ax,1,[3,3]);
+    const lam=Math.LN2/th;
+    rd.innerHTML=`<div style="font-weight:600;margin-bottom:6px">${nm}</div>`+row('t½',(th>1e5?sci(th,3):nf(th,2))+' '+un)+row('λ = ln2/t½',sci(lam,3)+' '+un.replace('años','año')+'⁻¹')+row('vida media τ = 1/λ',(1/lam>1e5?sci(1/lam,3):nf(1/lam,2))+' '+un)+sep+
+      row('tiempo transcurrido',(x*th>1e5?sci(x*th,3):nf(x*th,2))+' '+un)+row('fracción teórica',nf(100*surv,2)+' %')+row('núcleos que quedan (de 400)',alive)+
+      rowT('La fluctuación respecto a la curva es del orden de √N: con 400 núcleos, unos ±'+Math.round(Math.sqrt(400*surv*(1-surv)))+'.');}
+  return {draw};};
 /* ---------- integración con el router ---------- */
 const inst={};let cur=null;
 function hook(){
